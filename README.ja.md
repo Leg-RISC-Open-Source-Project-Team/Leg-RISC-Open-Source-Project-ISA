@@ -9,8 +9,8 @@
 
 [**简体中文**](./README.md) · [**English**](./README.en.md) · **日本語**
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--7-7C3AED)](./CHANGELOG.md)
-[![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--8-7C3AED)](./CHANGELOG.md)
+[![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md) · [**Leg v6 Compat Spec**](./spec/LEGV6_COMPATIBILITY_SPEC.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
 [![License](https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-0284C7)](./LICENSE)

@@ -4,6 +4,14 @@
 
 ---
 
+## [`Leg2026-8`] — 2026-12-17
+
+- **新增向下兼容 `Leg v6` 架构配置规范（`Legv6Embedded` 与 `Legv6SMP`）及工具链支持**：
+  - 发布 [`spec/LEGV6_COMPATIBILITY_SPEC.md`](./spec/LEGV6_COMPATIBILITY_SPEC.md) 并扩充 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)，定义基于 `Leg v7` 向下兼容微操作底座构建的 `Legv6Embedded`（对应 `Radix-Embedded0` M0 与 `Radix-Embedded0Plus` M0+）和 `Legv6SMP`（对应 `Leg11-MPCore` 1–4 核硬件缓存一致 SMP 集群，`PERIPHBASE = 0x1F00_0000` 私有内存区 `LegSCU` + `LegDIC`）；
+  - 汇编器与反汇编器 `tools/legv7_asm.py` 新增 `--profile v6embedded` (`v6m`) 与 `--profile v6smp` (`mpcore`) 支持，自动化单元测试扩充至 `10/10` 全部通过。
+
+---
+
 ## [`Leg2026-7`] — 2026-12-17
 
 - **实时架构配置正式定名为全称 `Legv7Realtime`**（与 `Legv7Max`、`Legv7Embedded` 保持全称对齐）：

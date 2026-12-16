@@ -45,3 +45,14 @@
 | `VIRTUALIZATION_HVC_AND_LPAE` (`HVC`) | **Unlocks 2032** | **Unlocks 2032** | — | `US8418175B2` (Expires `2032-01-25`) | **`2032`** |
 | `FUSED_FMA_SINGLE_PASS` (`VFMA.F32`) | **Unlocks 2035** | **Unlocks 2035** | **Unlocks 2035** | `US9696964B2` (Expires `2035-08-27`) | **`2035`** |
 | `FP16_HALF_PRECISION_CONV` (`VCVTB`..) | **Unlocks 2036** | **Unlocks 2036** | **Unlocks 2036** | `US9886239B2` (Expires `2036-01-12`) | **`2036`** |
+
+---
+
+## 3. Backward-Compatible `Leg v6` Profiles (`Legv6Embedded` & `Legv6SMP`)
+
+Engineered directly on the backward-compatible `Leg v7` clean-room `leg_uop_t` foundation (`spec/LEGV6_COMPATIBILITY_SPEC.md`):
+
+| Profile | CLI Flag | Reference Hardware Cores | Key Architectural Characteristics |
+| :--- | :--- | :--- | :--- |
+| **`Legv6Embedded`** | `--profile v6embedded` (`v6m`) | **`Radix-Embedded0`** (M0 3-Stage) · **`Radix-Embedded0Plus`** (M0+ 2-Stage + `VTOR` + 1-Cycle `IOPORT` + 8-Region `PMSAv6` MPU + Dual-Core `LegFabric-MC` SoC) | Pure Thumb (`-mcpu=cortex-m0` / `-mcpu=cortex-m0plus`), 2-bit `0xC0` priority `LegVIC`, upward-compatible with `Legv7Embedded` (`STRICT_V6M_ISA=0` default) |
+| **`Legv6SMP`** | `--profile v6smp` (`mpcore`) | **`Leg11-MPCore`** (1–4 Core Coherent SMP Cluster) | `A32` + `T16/T32` (`-mcpu=mpcore -mfpu=vfp`), Private Memory Region @ `PERIPHBASE = 0x1F00_0000` (`LegSCU` L1 D$ write-snoop coherency + `LegDIC` `SGI`/`PPI`/`SPI` + Private Timers), 2-level `VMSAv6/v7` MMU & VFP FP32 |

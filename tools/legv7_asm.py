@@ -230,6 +230,12 @@ class Legv7Assembler:
         'legv7rt': 'Legv7Realtime',
         'embedded': 'Legv7Embedded',
         'legv7embedded': 'Legv7Embedded',
+        'v6embedded': 'Legv6Embedded',
+        'legv6embedded': 'Legv6Embedded',
+        'v6m': 'Legv6Embedded',
+        'v6smp': 'Legv6SMP',
+        'legv6smp': 'Legv6SMP',
+        'mpcore': 'Legv6SMP',
     }
 
     QUARANTINE_PREFIXES = (
@@ -242,7 +248,7 @@ class Legv7Assembler:
     def __init__(self, profile: str = 'max', epoch: int = 2026):
         self.db = load_isa_db()
         if profile.lower() not in self.PROFILE_MAP:
-            raise ProfileError(f"Unknown profile '{profile}'. Expected one of: max, realtime (or rt), embedded.")
+            raise ProfileError(f"Unknown profile '{profile}'. Expected one of: max, realtime (or rt), embedded, v6embedded (v6m), v6smp (mpcore).")
         self.profile = self.PROFILE_MAP[profile.lower()]
         self.epoch = epoch
         self.quarantined: Dict[str, dict] = {}
@@ -256,8 +262,8 @@ class Legv7Assembler:
 
     def check_patent_and_profile(self, base_mnem: str, mode: str):
         mu = base_mnem.upper()
-        if mode == 'A32' and self.profile == 'Legv7Embedded':
-            raise ProfileError("Legv7Embedded (Radix-Embedded3) supports T16/T32 only; A32 (.arm) is illegal.")
+        if mode == 'A32' and self.profile in ('Legv7Embedded', 'Legv6Embedded'):
+            raise ProfileError(f"{self.profile} supports Thumb encodings only; A32 (.arm) is illegal.")
         if mu in self.quarantined:
             g = self.quarantined[mu]
             raise PatentQuarantineError(
@@ -1235,7 +1241,7 @@ class Legv7Assembler:
             if clean:
                 lines.append((idx, clean))
 
-        mode = 'T32' if self.profile == 'Legv7Embedded' else 'A32'
+        mode = 'T32' if self.profile in ('Legv7Embedded', 'Legv6Embedded') else 'A32'
         pc = base_addr
         labels: Dict[str, int] = {}
         parsed_items = []
@@ -1253,8 +1259,8 @@ class Legv7Assembler:
                 continue
             up = line.upper()
             if up == '.ARM' or up == '.CODE 32':
-                if self.profile == 'Legv7Embedded':
-                    raise ProfileError("Directive .arm illegal in Legv7Embedded")
+                if self.profile in ('Legv7Embedded', 'Legv6Embedded'):
+                    raise ProfileError(f"Directive .arm illegal in {self.profile}")
                 mode = 'A32'
                 if pc & 3:
                     pad = (4 - (pc & 3)) & 3
@@ -1790,7 +1796,7 @@ def main():
     ap.add_argument('-d', '--disasm', action='store_true', help='Disassemble binary/hex input instead of assembling')
     ap.add_argument('--mode', default='a32', choices=['a32', 'thumb'], help='Disassembly stream mode (default: a32)')
     ap.add_argument('--strict-epoch', action='store_true', help='Raise error during disassembly on quarantined opcodes')
-    ap.add_argument('--profile', default='max', choices=['max', 'realtime', 'rt', 'embedded'])
+    ap.add_argument('--profile', default='max', choices=['max', 'realtime', 'rt', 'embedded', 'v6embedded', 'v6m', 'v6smp', 'mpcore'])
     ap.add_argument('--epoch', type=int, default=2026, help='Patent expiration epoch year (default: 2026)')
     ap.add_argument('--words', type=int, default=0, help='Pad hex output to N 32-bit words')
     ap.add_argument('--selftest', action='store_true', help='Run built-in ISA & patent-gate unit tests')
@@ -1810,7 +1816,7 @@ def main():
         else:
             with open(args.input, 'rb') as f:
                 raw = f.read()
-        mode = 'thumb' if args.profile == 'embedded' else args.mode
+        mode = 'thumb' if args.profile in ('embedded', 'v6embedded', 'v6m') else args.mode
         dis = Legv7Disassembler(profile=args.profile, epoch=args.epoch, strict_epoch=args.strict_epoch)
         lines = dis.disassemble(raw, mode=mode)
         rendered = '\n'.join(lines) + '\n'

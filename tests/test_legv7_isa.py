@@ -159,6 +159,35 @@ class TestProfileAndPatentEpochGates(unittest.TestCase):
         with self.assertRaises(ProfileError):
             emb.assemble(".arm\nADD r0, r1, r2")
 
+    def test_legv6_backward_compatible_profiles(self):
+        # Legv6Embedded (Radix-Embedded0 M0 & Radix-Embedded0Plus M0+, v7-compatible design)
+        v6m = Legv7Assembler(profile='v6embedded', epoch=2026)
+        raw_m0, _ = v6m.assemble("""
+            .thumb
+            MOVS r0, #0x2A
+            MRS  r1, MSP
+            MSR  CONTROL, r0
+            DSB
+            ISB
+            PUSH {r0, lr}
+            POP  {r0, pc}
+        """)
+        self.assertGreater(len(raw_m0), 0)
+        with self.assertRaises(ProfileError):
+            v6m.assemble(".arm\nADD r0, r1, r2")
+
+        # Legv6SMP (Leg11-MPCore 1-4 Core Coherent SMP, v7-compatible design)
+        v6smp = Legv7Assembler(profile='v6smp', epoch=2026)
+        raw_mp, _ = v6smp.assemble("""
+            .arm
+            MRC   p15, #4, r0, c15, c0, #0
+            LDREX r1, [r0]
+            STREX r2, r1, [r0]
+            VADD.F32 s2, s0, s1
+            DMB
+        """)
+        self.assertEqual(len(raw_mp), 20)
+
     def test_epoch_2026_blocks_all_unexpired_patent_instructions(self):
         mx_2026 = Legv7Assembler(profile='max', epoch=2026)
         blocked_cases = [
