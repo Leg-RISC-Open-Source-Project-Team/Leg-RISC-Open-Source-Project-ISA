@@ -1,9 +1,19 @@
 # Changelog — Leg RISC Open Source Project
 
-本仓库所有提交与版本标签统一遵循 **`Leg<YYYY>-<N>`** 规范。
+本仓库所有提交与版本标签统一遵循 **`Leg<YYYY>-<N>`** 规范（`<YYYY>` 为年份，`<N>` 为当年第 `N` 次提交）。
+
+---
+
+## [`Leg2026-2`] — 2026-12-16
+
+- 将顶层项目与 `Leg v7` 指令集规范合并为单一官方仓库 **`Leg RISC Open Source Project`**（定位：**开源的净室 ARMv7 指令集兼容实现**）。
+- 重写纯 UTF-8（无 BOM）图形化 [`README.md`](./README.md)，新增仓库拓扑图、三大 Profile 对照表、十年六波次路线图、47 项专利状态饼图与 `Leg20xx-x` 提交记录表。
 
 ---
 
 ## [`Leg2026-1`] — 2026-12-16（`Leg v7.0` 首发基线）
 
-- 发布 `Leg v7`（`Legv7Max` / `Legv7RT` / `Legv7Embedded`）净室 ARMv7 兼容指令集规范、2026–2036 十年路线图、47 项核实专利审计库与纪元门控工具链。
+- 发布 [`spec/LEGV7_ISA_SPEC_2026.md`](./spec/LEGV7_ISA_SPEC_2026.md) 与 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)，定义 `Legv7Max`、`Legv7RT`、`Legv7Embedded` 三大净室 ARMv7 兼容指令集配置。
+- 发布 [`docs/ROADMAP_2026_2036.md`](./docs/ROADMAP_2026_2036.md)（2026–2036 十年“架构捡垃圾”路线图）与 **47 项**经 USPTO + PTA 核实的核心专利过期数据库（[`docs/CORE_PATENT_EXPIRATION_TABLE.md`](./docs/CORE_PATENT_EXPIRATION_TABLE.md)、[`patents/core_patents_2026_2036.csv`](./patents/core_patents_2026_2036.csv)、[`patents/core_patents_2026_2036.json`](./patents/core_patents_2026_2036.json)）。
+- 发布机器可读指令库 [`isa/legv7_isa_db.json`](./isa/legv7_isa_db.json)、零依赖纪元门控汇编/反汇编器 [`tools/legv7_asm.py`](./tools/legv7_asm.py)、专利合规审计器 [`tools/legv7_patent_audit.py`](./tools/legv7_patent_audit.py) 与自动化测试套件 [`tests/test_legv7_isa.py`](./tests/test_legv7_isa.py)。
+- 发布 [`PATENT_AND_TRADEMARK_POLICY.md`](./PATENT_AND_TRADEMARK_POLICY.md)、[`CONTRIBUTING.md`](./CONTRIBUTING.md) 与双许可 [`LICENSE`](./LICENSE)（Apache-2.0 / CC-BY-4.0）。
