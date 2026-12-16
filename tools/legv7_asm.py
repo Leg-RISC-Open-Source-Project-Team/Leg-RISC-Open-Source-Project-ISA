@@ -5,7 +5,7 @@ Zero-Dependency Patent-Epoch-Gated Assembler, Disassembler & Compliance Checker
 Release Tag: Leg2026-1 (Baseline Statutory Audit Date: 2026-12-16)
 
 Supports:
-  - Profiles: Legv7Max (max), Legv7RT (rt), Legv7Embedded (embedded)
+  - Profiles: Legv7Max (max), Legv7Realtime (realtime), Legv7Embedded (embedded)
   - Encodings: .arm (A32) and .thumb (T16 / T32 mixed halfword stream)
   - Disassembly: --disasm (-d) for .bin and .hex files in A32 or T16/T32 modes
   - Patent Gate: Enforces isa/legv7_isa_db.json unlock_epoch (default: 2026)
@@ -224,8 +224,10 @@ class Legv7Assembler:
     PROFILE_MAP = {
         'max': 'Legv7Max',
         'legv7max': 'Legv7Max',
-        'rt': 'Legv7RT',
-        'legv7rt': 'Legv7RT',
+        'realtime': 'Legv7Realtime',
+        'legv7realtime': 'Legv7Realtime',
+        'rt': 'Legv7Realtime',
+        'legv7rt': 'Legv7Realtime',
         'embedded': 'Legv7Embedded',
         'legv7embedded': 'Legv7Embedded',
     }
@@ -240,7 +242,7 @@ class Legv7Assembler:
     def __init__(self, profile: str = 'max', epoch: int = 2026):
         self.db = load_isa_db()
         if profile.lower() not in self.PROFILE_MAP:
-            raise ProfileError(f"Unknown profile '{profile}'. Expected one of: max, rt, embedded.")
+            raise ProfileError(f"Unknown profile '{profile}'. Expected one of: max, realtime (or rt), embedded.")
         self.profile = self.PROFILE_MAP[profile.lower()]
         self.epoch = epoch
         self.quarantined: Dict[str, dict] = {}
@@ -271,7 +273,7 @@ class Legv7Assembler:
                 )
         if mu in ('SDIV', 'UDIV') and self.profile == 'Legv7Max' and self.epoch < 2032:
             raise PatentQuarantineError(
-                f"'{mu}' in Legv7Max unlocks in --epoch=2032 (already active in Legv7RT & Legv7Embedded in 2026)."
+                f"'{mu}' in Legv7Max unlocks in --epoch=2032 (already active in Legv7Realtime & Legv7Embedded in 2026)."
             )
 
     def parse_mnem_cond_s(self, raw_mnem: str, is_thumb: bool) -> Tuple[str, int, bool, bool]:
@@ -1788,7 +1790,7 @@ def main():
     ap.add_argument('-d', '--disasm', action='store_true', help='Disassemble binary/hex input instead of assembling')
     ap.add_argument('--mode', default='a32', choices=['a32', 'thumb'], help='Disassembly stream mode (default: a32)')
     ap.add_argument('--strict-epoch', action='store_true', help='Raise error during disassembly on quarantined opcodes')
-    ap.add_argument('--profile', default='max', choices=['max', 'rt', 'embedded'])
+    ap.add_argument('--profile', default='max', choices=['max', 'realtime', 'rt', 'embedded'])
     ap.add_argument('--epoch', type=int, default=2026, help='Patent expiration epoch year (default: 2026)')
     ap.add_argument('--words', type=int, default=0, help='Pad hex output to N 32-bit words')
     ap.add_argument('--selftest', action='store_true', help='Run built-in ISA & patent-gate unit tests')

@@ -9,7 +9,7 @@
 
 [**简体中文**](./README.md) · **English** · [**日本語**](./README.ja.md)
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--6-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--7-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -50,7 +50,7 @@ flowchart TD
 
 ## Leg v7 Architectural Profiles
 
-| Dimension | `Legv7Embedded` | `Legv7RT` | `Legv7Max` |
+| Dimension | `Legv7Embedded` | `Legv7Realtime` | `Legv7Max` |
 | :--- | :---: | :---: | :---: |
 | **Compatibility Target** | ARMv7-M | ARMv7-R | ARMv7-A |
 | **Instruction Encodings** | Pure `T16` + `T32` | `A32` + `T16` + `T32` | `A32` + `T16` + `T32` |
@@ -59,7 +59,7 @@ flowchart TD
 | **Memory Protection / MMU** | — | 8-Region `PMSAv7` MPU | 2-Level `VMSAv7` MMU |
 | **Floating-Point (`VFPv3-D16`)** | — | — | Supported (`S0–S31`) |
 | **Privilege & Interrupt Model** | `Thread`/`Handler` + `MSP`/`PSP` + auto 8-word AAPCS stacking | 7 modes + banked fast `FIQ` (`R8–R14`) | 8 modes (incl. Gen-1 `SMC` Monitor mode) |
-| **Assembler Flag** | `--profile embedded` | `--profile rt` | `--profile max` |
+| **Assembler Flag** | `--profile embedded` | `--profile realtime` | `--profile max` |
 | **Reference IP Core** | `Radix-Embedded3` (1.0 Peak IPC) | `Radix-RT4` (2.0 Peak IPC) | `Radix-Max9` (2.0 Peak OoO IPC) |
 
 ---

@@ -30,7 +30,7 @@
         "CP10_CP11_VFPv3_D16"
       ]
     },
-    "Legv7RT": {
+    "Legv7Realtime": {
       "target_core": "Radix-RT4",
       "hardware_repo": "radix-rt4",
       "encodings": [
@@ -79,7 +79,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "mnemonics": [
         "AND",
@@ -140,7 +140,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [
@@ -195,7 +195,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [
@@ -245,7 +245,7 @@
         "A32"
       ],
       "profiles": [
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [
@@ -267,7 +267,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "mnemonics": [
         "QADD",
@@ -292,7 +292,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [
@@ -467,7 +467,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "mnemonics": [
         "HVC",
@@ -491,7 +491,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [
@@ -517,7 +517,7 @@
       ],
       "profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "mnemonics": [

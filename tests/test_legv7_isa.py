@@ -7,7 +7,7 @@ Release Tag: Leg2026-1 (Baseline Statutory Audit Date: 2026-12-16)
 Verifies:
   1. Exact binary encodings for A32, T16, T32, VFPv3-D16, and CP15 instructions
   2. Disassembler round-trip fidelity for A32 and mixed T16/T32 streams
-  3. Profile enforcement across Legv7Max, Legv7RT, and Legv7Embedded
+  3. Profile enforcement across Legv7Max, Legv7Realtime, and Legv7Embedded
   4. Strict --epoch=2026 quarantine blocking of active-patent instructions
      (SMLAD, VLD3.8, VTBL.8, HVC, ERET, VFMA.F32, VCVTB.F16.F32)
   5. Progressive statutory unlocking across --epoch=2030/2031/2032/2035/2036

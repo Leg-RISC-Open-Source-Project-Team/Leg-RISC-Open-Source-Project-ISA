@@ -22,8 +22,10 @@ PROFILE_ALIASES = {
     'all': None,
     'max': 'Legv7Max',
     'legv7max': 'Legv7Max',
-    'rt': 'Legv7RT',
-    'legv7rt': 'Legv7RT',
+    'realtime': 'Legv7Realtime',
+    'legv7realtime': 'Legv7Realtime',
+    'rt': 'Legv7Realtime',
+    'legv7rt': 'Legv7Realtime',
     'embedded': 'Legv7Embedded',
     'legv7embedded': 'Legv7Embedded',
 }
@@ -111,7 +113,7 @@ def audit_epoch(epoch: int = 2026, profile: str = 'all') -> dict:
         "release_tag": isa_db["release_tag"],
         "audit_epoch": epoch,
         "statutory_cutoff_date": cutoff,
-        "profile_filter": prof_key or "ALL (Legv7Max, Legv7RT, Legv7Embedded)",
+        "profile_filter": prof_key or "ALL (Legv7Max, Legv7Realtime, Legv7Embedded)",
         "summary": {
             "unlocked_patents_count": len(unlocked_patents),
             "quarantined_2027_2036_patents_count": len(quarantined_2027_2036_patents),
@@ -234,7 +236,7 @@ def main():
         help='Target patent expiration epoch year in 2026..2036 (default: 2026)'
     )
     ap.add_argument(
-        '--profile', default='all', choices=['all', 'max', 'rt', 'embedded'],
+        '--profile', default='all', choices=['all', 'max', 'realtime', 'rt', 'embedded'],
         help='Filter audit report by Leg v7 profile (default: all)'
     )
     ap.add_argument(

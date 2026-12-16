@@ -9,7 +9,7 @@
 
 **简体中文** · [**English**](./README.en.md) · [**日本語**](./README.ja.md)
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--6-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--7-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Leg v7 三大指令集配置（Profiles）
 
-| 维度 | `Legv7Embedded` | `Legv7RT` | `Legv7Max` |
+| 维度 | `Legv7Embedded` | `Legv7Realtime` | `Legv7Max` |
 | :--- | :---: | :---: | :---: |
 | **兼容目标** | ARMv7-M | ARMv7-R | ARMv7-A |
 | **指令编码** | 纯 `T16` + `T32` | `A32` + `T16` + `T32` | `A32` + `T16` + `T32` |
@@ -66,7 +66,7 @@ flowchart TD
 | **存储保护 / 虚拟内存** | — | 8 区 `PMSAv7` MPU | 二级页表 `VMSAv7` MMU |
 | **单精度浮点 (`VFPv3-D16`)** | — | — | 支持（32 × 32-bit `S0–S31`） |
 | **中断与特权模型** | `Thread`/`Handler` + 双栈 `MSP`/`PSP` + 硬件压栈 | 7 特权态 + 独立 `FIQ` 快中断寄存器组 | 8 特权态（含初代 `SMC` 安全监控态） |
-| **汇编器参数** | `--profile embedded` | `--profile rt` | `--profile max` |
+| **汇编器参数** | `--profile embedded` | `--profile realtime` | `--profile max` |
 | **参考核定位** | `Radix-Embedded3`（3 级哈佛，峰值 1.0 IPC） | `Radix-RT4`（顺序双发射，峰值 2.0 IPC） | `Radix-Max9`（乱序双发射，峰值 2.0 IPC） |
 
 > 完整指令分组对照见 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)。

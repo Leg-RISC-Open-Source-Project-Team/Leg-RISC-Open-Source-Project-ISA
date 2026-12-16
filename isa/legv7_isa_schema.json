@@ -32,6 +32,9 @@
       "type": "string",
       "const": "Legv7"
     },
+    "core_family": {
+      "type": "string"
+    },
     "baseline_date": {
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
@@ -43,10 +46,10 @@
     },
     "profiles": {
       "type": "object",
-      "required": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "required": ["Legv7Max", "Legv7Realtime", "Legv7Embedded"],
       "additionalProperties": false,
       "patternProperties": {
-        "^Legv7(Max|RT|Embedded)$": {
+        "^Legv7(Max|Realtime|Embedded)$": {
           "type": "object",
           "required": [
             "target_core",
@@ -110,7 +113,7 @@
             "minItems": 1,
             "items": {
               "type": "string",
-              "enum": ["Legv7Max", "Legv7RT", "Legv7Embedded"]
+              "enum": ["Legv7Max", "Legv7Realtime", "Legv7Embedded"]
             }
           },
           "mnemonics": {

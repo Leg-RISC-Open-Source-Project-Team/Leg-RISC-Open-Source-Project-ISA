@@ -6,9 +6,9 @@
 
 ---
 
-## 1. Core Architectural Matrix (`Legv7Max` vs `Legv7RT` vs `Legv7Embedded`)
+## 1. Core Architectural Matrix (`Legv7Max` vs `Legv7Realtime` vs `Legv7Embedded`)
 
-| Dimension | `Legv7Max` (Application Profile) | `Legv7RT` (Real-Time Profile) | `Legv7Embedded` (Microcontroller Profile) |
+| Dimension | `Legv7Max` (Application Profile) | `Legv7Realtime` (Real-Time Profile) | `Legv7Embedded` (Microcontroller Profile) |
 | :--- | :--- | :--- | :--- |
 | **CLI Profile Selector** | `--profile max` | `--profile rt` | `--profile embedded` |
 | **Reference Hardware Core Repo** | `radix-max9` (`Radix-Max9` OoO core) | `radix-rt4` (`Radix-RT4` Dual-Issue core) | `radix-embedded3` (`Radix-Embedded3` 3-stage core) |
@@ -29,7 +29,7 @@
 
 ## 2. Instruction Group Availability & Patent-Epoch Unlock Matrix
 
-| Instruction Group (`legv7_isa_db.json`) | `Legv7Max` | `Legv7RT` | `Legv7Embedded` | Governing Patent(s) & Statutory Expiration | Unlock `--epoch` |
+| Instruction Group (`legv7_isa_db.json`) | `Legv7Max` | `Legv7Realtime` | `Legv7Embedded` | Governing Patent(s) & Statutory Expiration | Unlock `--epoch` |
 | :--- | :---: | :---: | :---: | :--- | :---: |
 | `BASE_A32_ALU_MEM_BRANCH` | **2026** | **2026** | Illegal (`No A32`) | Pre-2003 base 32-bit RISC (Expired `<= 2023`) | **`2026`** |
 | `THUMB1_T16_DENSE` | **2026** | **2026** | **2026** | `US5568646A` (Expired `2014-09-19`) | **`2026`** |

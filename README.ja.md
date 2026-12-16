@@ -9,7 +9,7 @@
 
 [**简体中文**](./README.md) · [**English**](./README.en.md) · **日本語**
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--6-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--7-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -50,7 +50,7 @@ flowchart TD
 
 ## Leg v7 の 3 プロファイル
 
-| 項目 | `Legv7Embedded` | `Legv7RT` | `Legv7Max` |
+| 項目 | `Legv7Embedded` | `Legv7Realtime` | `Legv7Max` |
 | :--- | :---: | :---: | :---: |
 | **互換ターゲット** | ARMv7-M | ARMv7-R | ARMv7-A |
 | **命令エンコーディング** | `T16` + `T32` のみ | `A32` + `T16` + `T32` | `A32` + `T16` + `T32` |
@@ -59,7 +59,7 @@ flowchart TD
 | **メモリ保護 / 仮想記憶** | — | 8領域 `PMSAv7` MPU | 2段ページテーブル `VMSAv7` MMU |
 | **単精度浮動小数点 (`VFPv3-D16`)** | — | — | 対応（`S0–S31`） |
 | **特権・割り込みモデル** | `Thread`/`Handler` + `MSP`/`PSP` + 8語自動退避 | 7特権モード + 高速 `FIQ` 専用レジスタ群 | 8特権モード（第1世代 `SMC` モニタモード含む） |
-| **CLI オプション** | `--profile embedded` | `--profile rt` | `--profile max` |
+| **CLI オプション** | `--profile embedded` | `--profile realtime` | `--profile max` |
 | **リファレンス IP コア** | `Radix-Embedded3`（ピーク 1.0 IPC） | `Radix-RT4`（ピーク 2.0 IPC） | `Radix-Max9`（ピーク 2.0 OoO IPC） |
 
 ---

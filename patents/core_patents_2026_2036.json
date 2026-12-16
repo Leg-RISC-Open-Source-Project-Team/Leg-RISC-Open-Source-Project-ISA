@@ -28,7 +28,7 @@
       "unlock_epoch": 2026,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "T16 16-bit compressed instruction dynamic mapping to 32-bit internal control signals",
@@ -96,10 +96,10 @@
       "unlock_epoch": 2026,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Cross-privilege exception return state stack save/restore (SRS, RFE, CPS)",
-      "disposition_in_2026_baseline": "INCLUDED: SRS, RFE, CPS fast mode/interrupt control instructions active in Legv7Max & Legv7RT",
+      "disposition_in_2026_baseline": "INCLUDED: SRS, RFE, CPS fast mode/interrupt control instructions active in Legv7Max & Legv7Realtime",
       "google_patents_url": "https://patents.google.com/patent/US6904517B2/en"
     },
     {
@@ -185,7 +185,7 @@
       "unlock_epoch": 2026,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "T32 IT (If-Then) 4-instruction conditional predication block & EPSR.IT[7:0] state machine",
@@ -209,7 +209,7 @@
       "unlock_epoch": 2026,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "Memory barrier instructions (DMB, DSB, ISB) & VMSAv7/PMSAv7 bus transaction attributes",
@@ -299,7 +299,7 @@
       "unlock_epoch": 2028,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Coherent data store & Snoop Control Unit (SCU) directory tag management",
       "disposition_in_2026_baseline": "QUARANTINED: Legv7.0 targets single-core local exclusive monitor without hardware snoop directory",
@@ -322,7 +322,7 @@
       "unlock_epoch": 2029,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "I-Cache linefill instruction pre-decoding (tagging mixed 16/32-bit T32 boundaries in wide I$ lines)",
       "disposition_in_2026_baseline": "QUARANTINED: Bypassed in Legv7.0 via pure combinational halfword boundary alignment at fetch",
@@ -456,7 +456,7 @@
       "unlock_epoch": 2031,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Cross-ISA banked register index mapping for virtualization/hypervisor modes",
       "disposition_in_2026_baseline": "QUARANTINED: HYP mode banked register mapping deferred until Leg v7.3",
@@ -501,7 +501,7 @@
       "unlock_epoch": 2032,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Hypervisor virtual machine secure memory access firewall (HVC, ERET, TZASC VM isolation)",
       "disposition_in_2026_baseline": "HARD-BLOCKED: HVC/ERET quarantined in legv7_asm.py (--epoch < 2032)",
@@ -590,7 +590,7 @@
       "unlock_epoch": 2032,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "Dynamic debug instruction set selection based on current processor operating state",
@@ -702,7 +702,7 @@
       "unlock_epoch": 2035,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "Single-pass Fused Multiply-Add circuit (VFMA.F32, VFMS.F32, VFNMA.F32, VFNMS.F32)",
@@ -726,7 +726,7 @@
       "unlock_epoch": 2035,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "RAS asynchronous system error containment & syndrome reporting",
       "disposition_in_2026_baseline": "QUARANTINED: System errors use classic ARMv7 Data/Prefetch Abort DFSR/IFSR reporting",
@@ -772,7 +772,7 @@
       "unlock_epoch": 2036,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "Floating-point exponent monitoring for FP16 half-precision & subnormal fast path (VCVTB.F16.F32, VCVTT.F16.F32)",
@@ -818,7 +818,7 @@
       "unlock_epoch": 2036,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Nested two-stage hardware MMU translation (Stage-1 Guest VA->IPA + Stage-2 IPA->PA)",
       "disposition_in_2026_baseline": "QUARANTINED: Hardware Stage-2 nested page walker prohibited until 2036-05-06",
@@ -841,7 +841,7 @@
       "unlock_epoch": 2037,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "TLB partial invalidation & multi-VM translation cache maintenance",
       "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Use full/ASID-matching flush (TLBIALL) only",
@@ -886,7 +886,7 @@
       "unlock_epoch": 2037,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Next-generation wide-fetch pre-decode mapping circuitry",
       "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Restrict 2029+ pre-decoding strictly to expired US7917735B2 claims",
@@ -953,7 +953,7 @@
       "unlock_epoch": 2037,
       "affected_profiles": [
         "Legv7Max",
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Dynamic runtime switching between In-Order and Out-of-Order execution modes in one pipeline",
       "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Keep issue discipline statically fixed per core (Radix-Max9 OoO, Radix-RT4 In-Order)",
@@ -1020,7 +1020,7 @@
       "legv7_release_wave": "FORBIDDEN (Post-2036)",
       "unlock_epoch": 2038,
       "affected_profiles": [
-        "Legv7RT"
+        "Legv7Realtime"
       ],
       "isa_and_microarch_scope": "Fine-grained pipeline soft-error signature detection",
       "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Use classic 1980s pin-level homogeneous dual-core lockstep after 2028",
@@ -1042,7 +1042,7 @@
       "legv7_release_wave": "FORBIDDEN (Post-2036)",
       "unlock_epoch": 2038,
       "affected_profiles": [
-        "Legv7RT",
+        "Legv7Realtime",
         "Legv7Embedded"
       ],
       "isa_and_microarch_scope": "Main processor error detection using decoupled heterogeneous checker processors",

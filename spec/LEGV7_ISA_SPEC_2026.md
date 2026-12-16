@@ -1,7 +1,7 @@
 # Leg RISC Open Source Project — Leg v7 ISA Reference Specification (`Leg2026-1`)
 
 > **Project**: `Leg RISC Open Source Project`  
-> **Subproject**: `Leg v7` (`Legv7Max`, `Legv7RT`, `Legv7Embedded`)  
+> **Subproject**: `Leg v7` (`Legv7Max`, `Legv7Realtime`, `Legv7Embedded`)  
 > **Specification Version**: `Leg2026-1` (`Leg v7.0`, Baseline Statutory Audit Date: **`2026-12-16`**)  
 > **Normative Machine-Readable Database**: [`isa/legv7_isa_db.json`](../isa/legv7_isa_db.json) (Schema: [`isa/legv7_isa_schema.json`](../isa/legv7_isa_schema.json))
 
@@ -21,15 +21,15 @@ Every instruction encoding, system control bit, exception mechanism, and memory 
 
 ### 2.1 Instruction Stream Encodings
 `Leg v7` defines three binary instruction stream encodings:
-- **`A32` (`.arm`)**: Fixed 32-bit word-aligned instructions (`CPSR.T == 0`). Supported in **`Legv7Max`** and **`Legv7RT`**; architecturally illegal in **`Legv7Embedded`** (`ProfileError`).
+- **`A32` (`.arm`)**: Fixed 32-bit word-aligned instructions (`CPSR.T == 0`). Supported in **`Legv7Max`** and **`Legv7Realtime`**; architecturally illegal in **`Legv7Embedded`** (`ProfileError`).
 - **`T16` (`.thumb` narrow)**: 16-bit halfword-aligned high-density instructions (`CPSR.T == 1` / `EPSR.T == 1`), where `hw0[15:11]` is NOT in `{0b11101, 0b11110, 0b11111}`. Supported across **all three profiles** (expired `US5568646A`, `2014-09-19`).
 - **`T32` (`.thumb` wide)**: 32-bit halfword-aligned instructions stored as two consecutive little-endian 16-bit halfwords `[hw0, hw1]` where `hw0[15:11] in {0b11101, 0b11110, 0b11111}`. Supported across **all three profiles**, including 4-instruction conditional predication blocks (`IT`) per expired `US7178011B2` (`2024-12-12`).
 
-Interworking between `A32` and `T16`/`T32` in `Legv7Max` and `Legv7RT` occurs via `BX Rm`, `BLX Rm`, `POP {..., pc}`, `LDR pc, [...]`, and `RFE`, using target address `bit[0]` to update `CPSR.T`.
+Interworking between `A32` and `T16`/`T32` in `Legv7Max` and `Legv7Realtime` occurs via `BX Rm`, `BLX Rm`, `POP {..., pc}`, `LDR pc, [...]`, and `RFE`, using target address `bit[0]` to update `CPSR.T`.
 
 ### 2.2 General-Purpose & Banked Register Files
 
-#### `Legv7Max` & `Legv7RT` Register Organization
+#### `Legv7Max` & `Legv7Realtime` Register Organization
 - **Unbanked / Shared Low Registers**: `R0–R7` (shared across all privilege modes).
 - **Mid Registers (`R8–R12`)**: Shared across `USR`, `SYS`, `SVC`, `ABT`, `UND`, `IRQ`, and `MON` (`Legv7Max`); **dedicated hardware shadow bank `R8_fiq–R12_fiq`** in `FIQ` mode (`0x11`) enabling zero-stack-save fast real-time interrupt handlers.
 - **Banked Stack Pointer (`R13`/`SP`) & Link Register (`R14`/`LR`)**: Separate physical registers per exception mode (`USR/SYS`, `SVC`, `ABT`, `UND`, `IRQ`, `FIQ`, and `MON` in `Legv7Max`).
@@ -54,7 +54,7 @@ Interworking between `A32` and `T16`/`T32` in `Legv7Max` and `Legv7RT` occurs vi
 
 ## 3. Instruction Encoding Reference (`Leg2026-1` Baseline)
 
-### 3.1 `A32` 32-Bit Encodings (`Legv7Max`, `Legv7RT`)
+### 3.1 `A32` 32-Bit Encodings (`Legv7Max`, `Legv7Realtime`)
 
 | Instruction Class | Bits `[31:28]` | Bits `[27:20]` | Bits `[19:16]` | Bits `[15:12]` | Bits `[11:0]` | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -97,7 +97,7 @@ Interworking between `A32` and `T16`/`T32` in `Legv7Max` and `Legv7RT` occurs vi
 
 ## 4. Exception Models & System Control
 
-### 4.1 `Legv7Max` & `Legv7RT` Vector Table Model
+### 4.1 `Legv7Max` & `Legv7Realtime` Vector Table Model
 - Base vector table at `0x00000000` (or `CP15 c12 VBAR` in `Legv7Max`):
   `0x00 Reset`, `0x04 Undefined Instruction (UND)`, `0x08 Supervisor Call (SVC)`, `0x0C Prefetch Abort (PABT)`, `0x10 Data Abort (DABT)`, `0x18 IRQ`, `0x1C FIQ`.
 - **`Legv7Max` Secure Monitor (`MODE_MON = 0x16`)**: Entered via `SMC #imm4` from privileged Secure/Non-Secure modes using Separate Monitor Vector Base (`MVBAR`), controlled by `CP15 c1 SCR` (`bit[0] = NS`, `bit[1] = IRQ`, `bit[2] = FIQ`), relying strictly on expired `US7949866B2` and `US8086829B2`.
@@ -127,7 +127,7 @@ Interworking between `A32` and `T16`/`T32` in `Legv7Max` and `Legv7RT` occurs vi
   - **1 MB Section (`L1[1:0] == 2'b10`)**: Physical frame `L1[31:20]`, `AP[2:0] = {L1[15], L1[11:10]}`, `Domain = L1[8:5]`, `XN = L1[4]`.
   - **Coarse Page Table Pointer (`L1[1:0] == 2'b01`) -> 4 KB Small Page (`L2[1:0] == 2'b10`)**: L2 index `VA[19:12]`, physical frame `L2[31:12]`, `AP[2:0] = {L2[9], L2[5:4]}`, `XN = L2[0]`.
 
-### 5.2 `Legv7RT`: `PMSAv7` 8-Region MPU & `ITCM`/`DTCM`
+### 5.2 `Legv7Realtime`: `PMSAv7` 8-Region MPU & `ITCM`/`DTCM`
 - **8 Programmable MPU Regions (`CP15 c6`)**: Region number `RGNR` (`c6, c2, 0`), base address `DRBAR` (`c6, c1, 0`), size & enable `DRSR` (`c6, c1, 2`), access control `DRACR` (`c6, c1, 4`, including `XN` and `AP[2:0]`). Higher-numbered enabled regions take priority on overlap. Violations raise synchronous Prefetch/Data Aborts with exact `IFSR`/`DFSR` and `IFAR`/`DFAR`.
 - **Tightly Coupled Memories**: Zero-wait-state deterministic `ITCM` and `DTCM` scratchpad windows for hard real-time ISRs.
 
@@ -160,7 +160,7 @@ The assembler and disassembler implement exact encodings for future waves, locke
 - **`--epoch 2031` (`Leg v7.3a`)**:
   - `SIMD_PERMUTE_ARITH_FULL` (`Legv7Max`, `US8255446B2` exp `2031-06-28`): `VTBL.8` / `VTBX.8` (`0xF3B00800`), `VTRN.8`, `VUZP.8`, `VZIP.8`, `VQRDMLAH`.
 - **`--epoch 2032` (`Leg v7.3b`)**:
-  - `VIRTUALIZATION_HVC_AND_LPAE` (`Legv7Max`, `Legv7RT`, `US8418175B2` exp `2032-01-25`): `HVC #imm16` (`A32: 0xE1400070 | ((imm16>>4)<<8) | (imm16&0xF)`; `T32: [0xF7E0|imm4, 0x8000|imm12]`), `ERET` (`A32: 0xE160006E`; `T32: [0xF3DE, 0x8F00]`), plus `SDIV`/`UDIV` unlocked on `Legv7Max`.
+  - `VIRTUALIZATION_HVC_AND_LPAE` (`Legv7Max`, `Legv7Realtime`, `US8418175B2` exp `2032-01-25`): `HVC #imm16` (`A32: 0xE1400070 | ((imm16>>4)<<8) | (imm16&0xF)`; `T32: [0xF7E0|imm4, 0x8000|imm12]`), `ERET` (`A32: 0xE160006E`; `T32: [0xF3DE, 0x8F00]`), plus `SDIV`/`UDIV` unlocked on `Legv7Max`.
 - **`--epoch 2035` (`Leg v7.5a`)**:
   - `FUSED_FMA_SINGLE_PASS` (All profiles with FPU, `US9696964B2` exp `2035-08-27`): `VFMA.F32` (`0x0EE00A00`), `VFMS.F32` (`0x0EE00A40`), `VFNMA.F32` (`0x0EE00A40` negated), `VFNMS.F32` (`0x0EE00A00` negated).
 - **`--epoch 2036` (`Leg v7.5b`)**:
