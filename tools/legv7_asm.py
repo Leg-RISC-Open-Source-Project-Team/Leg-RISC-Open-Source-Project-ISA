@@ -236,6 +236,8 @@ class Legv7Assembler:
         'v6smp': 'Legv6SMP',
         'legv6smp': 'Legv6SMP',
         'mpcore': 'Legv6SMP',
+        'max0': 'Legv6SMP',
+        'v6max': 'Legv6SMP',
     }
 
     QUARANTINE_PREFIXES = (
@@ -1796,7 +1798,7 @@ def main():
     ap.add_argument('-d', '--disasm', action='store_true', help='Disassemble binary/hex input instead of assembling')
     ap.add_argument('--mode', default='a32', choices=['a32', 'thumb'], help='Disassembly stream mode (default: a32)')
     ap.add_argument('--strict-epoch', action='store_true', help='Raise error during disassembly on quarantined opcodes')
-    ap.add_argument('--profile', default='max', choices=['max', 'realtime', 'rt', 'embedded', 'v6embedded', 'v6m', 'v6smp', 'mpcore'])
+    ap.add_argument('--profile', default='max', choices=['max', 'realtime', 'rt', 'embedded', 'v6embedded', 'v6m', 'v6smp', 'mpcore', 'max0', 'v6max'])
     ap.add_argument('--epoch', type=int, default=2026, help='Patent expiration epoch year (default: 2026)')
     ap.add_argument('--words', type=int, default=0, help='Pad hex output to N 32-bit words')
     ap.add_argument('--selftest', action='store_true', help='Run built-in ISA & patent-gate unit tests')

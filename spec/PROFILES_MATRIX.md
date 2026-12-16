@@ -11,7 +11,7 @@
 | Dimension | `Legv7Max` (Application Profile) | `Legv7Realtime` (Real-Time Profile) | `Legv7Embedded` (Microcontroller Profile) |
 | :--- | :--- | :--- | :--- |
 | **CLI Profile Selector** | `--profile max` | `--profile rt` | `--profile embedded` |
-| **Reference Hardware Core Repo** | `radix-max9` (`Radix-Max9` OoO core) | `radix-rt4` (`Radix-RT4` Dual-Issue core) | `radix-embedded3` (`Radix-Embedded3` 3-stage core) |
+| **Reference Hardware Core Repo** | `radix-max0-performance` (`Radix-Max0Performance` A7-class partial dual-issue) & `radix-max9` (`Radix-Max9` A9-class OoO dual-issue) | `radix-rt4` (`Radix-RT4` Dual-Issue core) | `radix-embedded3` (`Radix-Embedded3` 3-stage core) |
 | **Target Ecosystem Class** | Rich OS (Linux / BSD / TEE) | Hard Real-Time (Automotive / Storage / Industrial) | Ultra-Low-Power MCU / RTOS / Bare-Metal |
 | **Instruction Encodings** | `A32` + `T16` + `T32` (Full Interworking) | `A32` + `T16` + `T32` (Full Interworking) | **Pure `T16` + `T32`** (`A32` strictly illegal) |
 | **`T32` `IT` Predication (`US7178011B2`)** | Active in `Leg2026-1` (exp `2024-12-12`) | Active in `Leg2026-1` (exp `2024-12-12`) | Active in `Leg2026-1` (exp `2024-12-12`) |
@@ -55,4 +55,4 @@ Engineered directly on the backward-compatible `Leg v7` clean-room `leg_uop_t` f
 | Profile | CLI Flag | Reference Hardware Cores | Key Architectural Characteristics |
 | :--- | :--- | :--- | :--- |
 | **`Legv6Embedded`** | `--profile v6embedded` (`v6m`) | **`Radix-Embedded0`** (M0 3-Stage) · **`Radix-Embedded0Plus`** (M0+ 2-Stage + `VTOR` + 1-Cycle `IOPORT` + 8-Region `PMSAv6` MPU + Dual-Core `LegFabric-MC` SoC) | Pure Thumb (`-mcpu=cortex-m0` / `-mcpu=cortex-m0plus`), 2-bit `0xC0` priority `LegVIC`, upward-compatible with `Legv7Embedded` (`STRICT_V6M_ISA=0` default) |
-| **`Legv6SMP`** | `--profile v6smp` (`mpcore`) | **`Leg11-MPCore`** (1–4 Core Coherent SMP Cluster) | `A32` + `T16/T32` (`-mcpu=mpcore -mfpu=vfp`), Private Memory Region @ `PERIPHBASE = 0x1F00_0000` (`LegSCU` L1 D$ write-snoop coherency + `LegDIC` `SGI`/`PPI`/`SPI` + Private Timers), 2-level `VMSAv6/v7` MMU & VFP FP32 |
+| **`Legv6SMP`** | `--profile max0` (`v6smp` / `mpcore`) | **`Radix-Max0`** (1–4 Core Coherent SMP Cluster) | `A32` + `T16/T32` (`-mcpu=mpcore -mfpu=vfp`), Private Memory Region @ `PERIPHBASE = 0x1F00_0000` (`LegSCU` L1 D$ write-snoop coherency + `LegDIC` `SGI`/`PPI`/`SPI` + Private Timers), 2-level `VMSAv6/v7` MMU & VFP FP32 |

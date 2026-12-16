@@ -176,7 +176,7 @@ class TestProfileAndPatentEpochGates(unittest.TestCase):
         with self.assertRaises(ProfileError):
             v6m.assemble(".arm\nADD r0, r1, r2")
 
-        # Legv6SMP (Leg11-MPCore 1-4 Core Coherent SMP, v7-compatible design)
+        # Legv6SMP (Radix-Max0 1-4 Core Coherent SMP, v7-compatible design)
         v6smp = Legv7Assembler(profile='v6smp', epoch=2026)
         raw_mp, _ = v6smp.assemble("""
             .arm
@@ -311,6 +311,18 @@ class TestPatentDatabasesAndAuditCLI(unittest.TestCase):
         self.assertEqual(r2036['summary']['quarantined_2027_2036_patents_count'], 0)
         # Red-line 2037+ patents remain forbidden even at 2036!
         self.assertEqual(r2036['summary']['redline_2037_plus_patents_count'], 11)
+
+
+    def test_legv6_isa_db_and_max0_profile(self):
+        v6_db_path = os.path.join(os.path.dirname( os.path.dirname(os.path.abspath(__file__)) ), 'isa', 'legv6_isa_db.json')
+        with open(v6_db_path, 'r', encoding='utf-8') as f:
+            v6_db = json.load(f)
+        self.assertIn('Legv6Embedded', v6_db['profiles'])
+        self.assertIn('Legv6SMP', v6_db['profiles'])
+        self.assertIn('Radix-Max0', v6_db['profiles']['Legv6SMP']['reference_cores'])
+        asm = Legv7Assembler(profile='max0', epoch=2026)
+        raw, _ = asm.assemble('.arm\nldrex r1, [r0]\nstrex r2, r1, [r0]\n')
+        self.assertEqual(len(raw), 8)
 
 
 if __name__ == '__main__':

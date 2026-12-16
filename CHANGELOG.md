@@ -4,10 +4,19 @@
 
 ---
 
+## [`Leg2026-9`] — 2026-12-17
+
+- **正式补齐 `Leg v6` 中/英/日三语指令集架构规范、JSON 指令库与双代三语主页**：
+  - 新增 [`spec/LEGV6_ISA_SPEC_2026.md`](./spec/LEGV6_ISA_SPEC_2026.md)、[`spec/LEGV6_ISA_SPEC_2026.en.md`](./spec/LEGV6_ISA_SPEC_2026.en.md)、[`spec/LEGV6_ISA_SPEC_2026.ja.md`](./spec/LEGV6_ISA_SPEC_2026.ja.md) 及机器可读数据库 [`isa/legv6_isa_db.json`](./isa/legv6_isa_db.json)，完整定义 `Legv6Embedded`（56 条严格 `v6-M` 指令集 + `v7` 向上兼容超集、`SCB->VTOR`、1 拍 `IOPORT`、8 区 `PMSAv6` MPU）与 `Legv6SMP`（`Radix-Max0` `PERIPHBASE` `LegSCU` + `LegDIC` 多核一致性规范）；
+  - 重构 [`README.md`](./README.md)、[`README.en.md`](./README.en.md)、[`README.ja.md`](./README.ja.md) 与 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)，在首页直观呈现 `Leg v7` + `Leg v6` 双代拓扑、`Radix-Max0` 与 `Legv7Max` A7 级部分双发核 `Radix-Max0Performance` 对照及完整 `Leg2026-1..9` 记录；
+  - `tools/legv7_asm.py` 新增 `--profile max0` (`v6max`) 别名并扩充单元测试至 `11/11` 通过。
+
+---
+
 ## [`Leg2026-8`] — 2026-12-17
 
 - **新增向下兼容 `Leg v6` 架构配置规范（`Legv6Embedded` 与 `Legv6SMP`）及工具链支持**：
-  - 发布 [`spec/LEGV6_COMPATIBILITY_SPEC.md`](./spec/LEGV6_COMPATIBILITY_SPEC.md) 并扩充 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)，定义基于 `Leg v7` 向下兼容微操作底座构建的 `Legv6Embedded`（对应 `Radix-Embedded0` M0 与 `Radix-Embedded0Plus` M0+）和 `Legv6SMP`（对应 `Leg11-MPCore` 1–4 核硬件缓存一致 SMP 集群，`PERIPHBASE = 0x1F00_0000` 私有内存区 `LegSCU` + `LegDIC`）；
+  - 发布 [`spec/LEGV6_COMPATIBILITY_SPEC.md`](./spec/LEGV6_COMPATIBILITY_SPEC.md) 并扩充 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)，定义基于 `Leg v7` 向下兼容微操作底座构建的 `Legv6Embedded`（对应 `Radix-Embedded0` M0 与 `Radix-Embedded0Plus` M0+）和 `Legv6SMP`（对应 `Radix-Max0` 1–4 核硬件缓存一致 SMP 集群，`PERIPHBASE = 0x1F00_0000` 私有内存区 `LegSCU` + `LegDIC`）；
   - 汇编器与反汇编器 `tools/legv7_asm.py` 新增 `--profile v6embedded` (`v6m`) 与 `--profile v6smp` (`mpcore`) 支持，自动化单元测试扩充至 `10/10` 全部通过。
 
 ---

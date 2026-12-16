@@ -12,7 +12,7 @@
 Because `Leg v7` (`Legv7Max`, `Legv7Realtime`, `Legv7Embedded`) is architecturally **backward-compatible** with the 2002–2006 `v6` / `v6K` / `v6-M` instruction sets—and because all foundational `v6`, `v6K` SMP (`LDREX`/`STREX`/`CLREX`/`WFE`/`SEV`), and `v6-M` (`T16` + 32-bit `BL`/`MRS`/`MSR`/`DSB`/`DMB`/`ISB`) patents were filed between 1994 and 2005 (100% expired `<= 2025`)—the `Leg RISC Open Source Project` implements its `Leg v6` processor family directly on our verified clean-room `Leg v7` internal micro-op (`leg_uop_t`) foundation:
 
 1. **100% Binary Compatibility with Legacy `v6` / `v6-M` Compilers**: Unmodified firmware compiled with `-mcpu=cortex-m0`, `-mcpu=cortex-m0plus`, or `-mcpu=mpcore -mfpu=vfp` executes natively without source or linker modifications.
-2. **Forward-Compatible `Leg v7` Superset Execution**: By default (`STRICT_V6M_ISA = 0`), `Radix-Embedded0`, `Radix-Embedded0Plus`, and `Leg11-MPCore` share the unified `leg_uop_t` decode/execute backend, allowing seamless upward compatibility with `Leg v7` code while preserving the compact gate count, pipeline topology, and peripheral programming model of `v6` devices.
+2. **Forward-Compatible `Leg v7` Superset Execution**: By default (`STRICT_V6M_ISA = 0`), `Radix-Embedded0`, `Radix-Embedded0Plus`, and `Radix-Max0` share the unified `leg_uop_t` decode/execute backend, allowing seamless upward compatibility with `Leg v7` code while preserving the compact gate count, pipeline topology, and peripheral programming model of `v6` devices.
 3. **Configurable Strict `v6-M` Enforcement (`STRICT_V6M_ISA = 1`)**: When strict `v6-M` compliance testing is desired on `Radix-Embedded0` or `Radix-Embedded0Plus`, setting `STRICT_V6M_ISA = 1` traps any `v7-M`-only 32-bit Thumb-2 instruction cleanly to `HardFault (#3)`.
 
 ---
@@ -21,7 +21,7 @@ Because `Leg v7` (`Legv7Max`, `Legv7Realtime`, `Legv7Embedded`) is architectural
 
 | Dimension | `Legv6Embedded` (M0 Class) | `Legv6Embedded` (M0+ Class) | `Legv6SMP` (`ARM11 MPCore` Class) |
 | :--- | :--- | :--- | :--- |
-| **Reference IP Core** | **`Radix-Embedded0`** (`cores/radix-embedded0`) | **`Radix-Embedded0Plus`** (`cores/radix-embedded0plus`) | **`Leg11-MPCore`** (`cores/leg11-mpcore`) |
+| **Reference IP Core** | **`Radix-Embedded0`** (`cores/radix-embedded0`) | **`Radix-Embedded0Plus`** (`cores/radix-embedded0plus`) | **`Radix-Max0`** (`cores/radix-max0`) |
 | **GNU GCC Target Flag** | `-mcpu=cortex-m0 -mthumb` | `-mcpu=cortex-m0plus -mthumb` | `-mcpu=mpcore -mfpu=vfp -marm` (plus `Leg v7` A32/T32) |
 | **Architectural ID (`CPUID` / `MIDR`)** | `0x4C06_C200` | `0x4C06_C601` | `0x4C0F_B024` (`MPIDR` per-core `0..3`) |
 | **Pipeline Topology** | **3-Stage In-Order** (`IF -> ID -> EX`) | **2-Stage Zero-Bubble** (`IF -> ID/EX`, 1-cycle taken branch) | **Single-Issue Coherent In-Order SMP** (`1..4` cores) |
@@ -34,9 +34,9 @@ Because `Leg v7` (`Legv7Max`, `Legv7Realtime`, `Legv7Embedded`) is architectural
 
 ---
 
-## 3. `Leg11-MPCore` Private Memory Region (`CBAR / PERIPHBASE = 0x1F00_0000`)
+## 3. `Radix-Max0` Private Memory Region (`CBAR / PERIPHBASE = 0x1F00_0000`)
 
-Software discovers the `Leg11-MPCore` Private Memory Region base address via the architectural CP15 Configuration Base Address Register instruction:
+Software discovers the `Radix-Max0` Private Memory Region base address via the architectural CP15 Configuration Base Address Register instruction:
 
 ```armasm
 MRC p15, 4, r0, c15, c0, 0   @ r0 = PERIPHBASE (default 0x1F00_0000)

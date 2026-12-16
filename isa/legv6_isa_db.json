@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "architecture": "Leg v6 (Engineered on Leg v7 Backward-Compatible Superset)",
+  "release_tag": "Leg2026-9",
+  "baseline_audit_date": "2026-12-17",
+  "profiles": {
+    "Legv6Embedded": {
+      "cli_aliases": [
+        "v6embedded",
+        "v6m"
+      ],
+      "gcc_targets": [
+        "-mcpu=cortex-m0 -mthumb",
+        "-mcpu=cortex-m0plus -mthumb"
+      ],
+      "reference_cores": [
+        "Radix-Embedded0",
+        "Radix-Embedded0Plus"
+      ],
+      "encodings": [
+        "T16",
+        "T32_V6M_SUBSET"
+      ],
+      "strict_v6m_instruction_count": 56,
+      "upward_v7_superset_supported": true,
+      "system_features": {
+        "Radix-Embedded0": [
+          "3-stage pipeline",
+          "2-bit (0xC0) 32-IRQ LegVIC",
+          "SysTick/PendSV/SVC"
+        ],
+        "Radix-Embedded0Plus": [
+          "2-stage zero-bubble pipeline",
+          "Relocatable SCB->VTOR (0xE000ED08)",
+          "1-Cycle Fast IOPORT (0xD0000000)",
+          "8-Region PMSAv6 Hardware MPU (0xE000ED90)",
+          "Dual-Core LegFabric-MC SoC"
+        ]
+      }
+    },
+    "Legv6SMP": {
+      "cli_aliases": [
+        "v6smp",
+        "max0",
+        "v6max",
+        "mpcore"
+      ],
+      "gcc_targets": [
+        "-mcpu=mpcore -mfpu=vfp -marm",
+        "-mcpu=mpcore -mthumb"
+      ],
+      "reference_cores": [
+        "Radix-Max0"
+      ],
+      "v7_performance_upgrade_core": "Radix-Max0Performance (Legv7Max, Cortex-A7-class partial dual-issue)",
+      "encodings": [
+        "A32",
+        "T16",
+        "T32_UPWARD_COMPAT"
+      ],
+      "periphbase_default": "0x1F000000",
+      "private_memory_region": {
+        "LegSCU": "+0x0000..+0x00FC (1-cycle L1 D$ write-snoop invalidation & 4-core Global Exclusive Monitor)",
+        "LegDIC_CPU_IF": "+0x0100..+0x01FC (Banked per-CPU interrupt acknowledge/EOI/priority mask)",
+        "Global_Timer": "+0x0200..+0x021C (64-bit cluster wall-clock timer)",
+        "Private_Timer": "+0x0600..+0x061C (Banked per-CPU auto-reload timer -> PPI #29)",
+        "LegDIC_Distributor": "+0x1000..+0x1FFC (3D non-coalescing SGI 0..15, PPI 29..30, SPI 32..63)"
+      }
+    }
+  },
+  "instruction_groups": [
+    {
+      "group_id": "V6M_T16_CORE_50",
+      "profiles": [
+        "Legv6Embedded",
+        "Legv6SMP"
+      ],
+      "encoding": "T16 (16-bit)",
+      "unlock_epoch": 2026,
+      "patent_status": "EXPIRED (US5568646A exp 2014-09-19)",
+      "mnemonics": [
+        "ADCS",
+        "ADD",
+        "ADDS",
+        "ADR",
+        "ANDS",
+        "ASRS",
+        "B",
+        "B<cc>",
+        "BICS",
+        "BKPT",
+        "BLX",
+        "BX",
+        "CMN",
+        "CMP",
+        "CPSID",
+        "CPSIE",
+        "EORS",
+        "LDMIA",
+        "LDR",
+        "LDRB",
+        "LDRH",
+        "LDRSB",
+        "LDRSH",
+        "LSLS",
+        "LSRS",
+        "MOV",
+        "MOVS",
+        "MULS",
+        "MVNS",
+        "NOP",
+        "ORRS",
+        "POP",
+        "PUSH",
+        "REV",
+        "REV16",
+        "REVSH",
+        "RORS",
+        "RSBS",
+        "SBCS",
+        "SEV",
+        "STMIA",
+        "STR",
+        "STRB",
+        "STRH",
+        "SUB",
+        "SUBS",
+        "SVC",
+        "SXTB",
+        "SXTH",
+        "TST",
+        "UDF",
+        "UXTB",
+        "UXTH",
+        "WFE",
+        "WFI",
+        "YIELD"
+      ]
+    },
+    {
+      "group_id": "V6M_T32_SYSTEM_6",
+      "profiles": [
+        "Legv6Embedded",
+        "Legv6SMP"
+      ],
+      "encoding": "T32 (32-bit)",
+      "unlock_epoch": 2026,
+      "patent_status": "EXPIRED (US7178011B2 exp 2024-12-12, US7213095B2 exp 2025-01-28)",
+      "mnemonics": [
+        "BL",
+        "MRS",
+        "MSR",
+        "DSB",
+        "DMB",
+        "ISB"
+      ]
+    },
+    {
+      "group_id": "V6K_A32_INTEGER_SYNC_MEDIA",
+      "profiles": [
+        "Legv6SMP"
+      ],
+      "encoding": "A32 (32-bit)",
+      "unlock_epoch": 2026,
+      "patent_status": "EXPIRED (Pre-2005 ARMv6/v6K base & US6904517B2 exp 2021-11-20)",
+      "mnemonics": [
+        "AND",
+        "EOR",
+        "SUB",
+        "RSB",
+        "ADD",
+        "ADC",
+        "SBC",
+        "RSC",
+        "TST",
+        "TEQ",
+        "CMP",
+        "CMN",
+        "ORR",
+        "MOV",
+        "BIC",
+        "MVN",
+        "MUL",
+        "MLA",
+        "UMULL",
+        "UMLAL",
+        "SMULL",
+        "SMLAL",
+        "CLZ",
+        "UXTB",
+        "SXTB",
+        "UXTH",
+        "SXTH",
+        "REV",
+        "REV16",
+        "REVSH",
+        "LDR",
+        "STR",
+        "LDRB",
+        "STRB",
+        "LDRH",
+        "STRH",
+        "LDRSB",
+        "LDRSH",
+        "LDRD",
+        "STRD",
+        "LDM",
+        "STM",
+        "LDREX",
+        "STREX",
+        "CLREX",
+        "B",
+        "BL",
+        "BX",
+        "BLX",
+        "SVC",
+        "CPS",
+        "MRS",
+        "MSR",
+        "SRS",
+        "RFE",
+        "MCR",
+        "MRC",
+        "WFI",
+        "WFE",
+        "SEV",
+        "NOP"
+      ]
+    },
+    {
+      "group_id": "V6_VFP_SCALAR_FP32",
+      "profiles": [
+        "Legv6SMP"
+      ],
+      "encoding": "A32 / Coprocessor CP10-CP11",
+      "unlock_epoch": 2026,
+      "patent_status": "EXPIRED (US6282634B1, US6360189B1 exp 2018-05-27)",
+      "mnemonics": [
+        "VADD.F32",
+        "VSUB.F32",
+        "VMUL.F32",
+        "VMLA.F32",
+        "VMLS.F32",
+        "VMOV",
+        "VCVT.F32.S32",
+        "VCVT.F32.U32",
+        "VCMP.F32",
+        "VMRS",
+        "VLDR",
+        "VSTR"
+      ]
+    }
+  ]
+}
