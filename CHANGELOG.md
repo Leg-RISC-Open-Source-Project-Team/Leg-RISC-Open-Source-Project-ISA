@@ -4,6 +4,12 @@
 
 ---
 
+## [`Leg2026-6`] — 2026-12-17
+
+- 同步全工作组处理器微架构家族品牌命名 **`Leg Radix`**：将三大 Profile 下游参考核心标识全面更新为 **`Radix-Max9`**（`Legv7Max`）、**`Radix-RT4`**（`Legv7RT`）与 **`Radix-Embedded3`**（`Legv7Embedded`）。
+
+---
+
 ## [`Leg2026-5`] — 2026-12-17
 
 - 新增中文（[`README.md`](./README.md)）、英文（[`README.en.md`](./README.en.md)）与日文（[`README.ja.md`](./README.ja.md)）三语主页文档支持。

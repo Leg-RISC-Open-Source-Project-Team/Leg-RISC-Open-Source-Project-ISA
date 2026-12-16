@@ -11,7 +11,7 @@
 | Dimension | `Legv7Max` (Application Profile) | `Legv7RT` (Real-Time Profile) | `Legv7Embedded` (Microcontroller Profile) |
 | :--- | :--- | :--- | :--- |
 | **CLI Profile Selector** | `--profile max` | `--profile rt` | `--profile embedded` |
-| **Reference Hardware Core Repo** | `legv7-max9` (`Max9` OoO core) | `legv7-rt4` (`RT4` Dual-Issue core) | `legv7-embedded3` (`Embedded3` 3-stage core) |
+| **Reference Hardware Core Repo** | `radix-max9` (`Radix-Max9` OoO core) | `radix-rt4` (`Radix-RT4` Dual-Issue core) | `radix-embedded3` (`Radix-Embedded3` 3-stage core) |
 | **Target Ecosystem Class** | Rich OS (Linux / BSD / TEE) | Hard Real-Time (Automotive / Storage / Industrial) | Ultra-Low-Power MCU / RTOS / Bare-Metal |
 | **Instruction Encodings** | `A32` + `T16` + `T32` (Full Interworking) | `A32` + `T16` + `T32` (Full Interworking) | **Pure `T16` + `T32`** (`A32` strictly illegal) |
 | **`T32` `IT` Predication (`US7178011B2`)** | Active in `Leg2026-1` (exp `2024-12-12`) | Active in `Leg2026-1` (exp `2024-12-12`) | Active in `Leg2026-1` (exp `2024-12-12`) |

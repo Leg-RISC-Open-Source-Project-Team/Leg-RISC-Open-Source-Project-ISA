@@ -255,7 +255,7 @@ class Legv7Assembler:
     def check_patent_and_profile(self, base_mnem: str, mode: str):
         mu = base_mnem.upper()
         if mode == 'A32' and self.profile == 'Legv7Embedded':
-            raise ProfileError("Legv7Embedded (Embedded3) supports T16/T32 only; A32 (.arm) is illegal.")
+            raise ProfileError("Legv7Embedded (Radix-Embedded3) supports T16/T32 only; A32 (.arm) is illegal.")
         if mu in self.quarantined:
             g = self.quarantined[mu]
             raise PatentQuarantineError(

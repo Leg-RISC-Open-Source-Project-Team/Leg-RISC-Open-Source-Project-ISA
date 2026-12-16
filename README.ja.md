@@ -9,7 +9,7 @@
 
 [**简体中文**](./README.md) · [**English**](./README.en.md) · **日本語**
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--5-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--6-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -43,7 +43,7 @@ flowchart TD
     V7 --> SPEC["spec/ & isa/<br/>クリーンルーム ISA 仕様 + JSON 命令 DB"]
     V7 --> PAT["docs/ & patents/<br/>検証済み特許満了表 (47件) + 2026–2036 ロードマップ"]
     V7 --> TOOL["tools/ & tests/<br/>依存ゼロのアセンブラ / 逆アセンブラ / 特許監査 CLI"]
-    V7 -. "ハードウェア分離リポジトリ" .-> CORES["Leg-RISC-Open-Source-Project-IP<br/>Embedded3 · RT4 · Max9"]
+    V7 -. "ハードウェア分離リポジトリ" .-> CORES["Leg-RISC-Open-Source-Project-IP<br/>Radix-Embedded3 · Radix-RT4 · Radix-Max9"]
 ```
 
 ---
@@ -60,7 +60,7 @@ flowchart TD
 | **単精度浮動小数点 (`VFPv3-D16`)** | — | — | 対応（`S0–S31`） |
 | **特権・割り込みモデル** | `Thread`/`Handler` + `MSP`/`PSP` + 8語自動退避 | 7特権モード + 高速 `FIQ` 専用レジスタ群 | 8特権モード（第1世代 `SMC` モニタモード含む） |
 | **CLI オプション** | `--profile embedded` | `--profile rt` | `--profile max` |
-| **リファレンス IP コア** | `Embedded3`（ピーク 1.0 IPC） | `RT4`（ピーク 2.0 IPC） | `Max9`（ピーク 2.0 OoO IPC） |
+| **リファレンス IP コア** | `Radix-Embedded3`（ピーク 1.0 IPC） | `Radix-RT4`（ピーク 2.0 IPC） | `Radix-Max9`（ピーク 2.0 OoO IPC） |
 
 ---
 

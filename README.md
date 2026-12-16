@@ -9,7 +9,7 @@
 
 **简体中文** · [**English**](./README.en.md) · [**日本語**](./README.ja.md)
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--5-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--6-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -43,7 +43,7 @@ flowchart TD
     V7 --> SPEC["spec/ & isa/<br/>净室兼容 ISA 规范 + JSON 指令库"]
     V7 --> PAT["docs/ & patents/<br/>47 项专利到期表 + 2026–2036 路线图"]
     V7 --> TOOL["tools/ & tests/<br/>零依赖汇编 / 反汇编 / 纪元门控审计 CLI"]
-    V7 -. "下游参考核（实板验收完成后并入开源）" .-> CORES["Embedded3 (v7-M) · RT4 (v7-R) · Max9 (v7-A)"]
+    V7 -. "下游参考核（实板验收完成后并入开源）" .-> CORES["Radix-Embedded3 (v7-M) · Radix-RT4 (v7-R) · Radix-Max9 (v7-A)"]
 ```
 
 | 目录 | 内容 | 当前状态 |
@@ -51,7 +51,7 @@ flowchart TD
 | [`spec/`](./spec) · [`isa/`](./isa) | `Leg v7` 指令编码规范、三大 Profile 矩阵、JSON Schema 指令库 | **已开源** |
 | [`docs/`](./docs) · [`patents/`](./patents) | 2026–2036 十年“架构捡垃圾”路线图、47 项核实专利过期表（MD / CSV / JSON） | **已开源** |
 | [`tools/`](./tools) · [`tests/`](./tests) | 汇编器 / 反汇编器 `legv7_asm.py`、专利门控审计器 `legv7_patent_audit.py`、单元测试 | **已开源** |
-| [**独立 IP 核专仓**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) | 原生净室处理器核 `Embedded3` / `RT4` / `Max9`（独立仓库维护） | **FPGA 实板与 OS 验收中** |
+| [**独立 IP 核专仓**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) | 原生净室处理器核 `Radix-Embedded3` / `Radix-RT4` / `Radix-Max9`（独立仓库维护） | **FPGA 实板与 OS 验收中** |
 
 ---
 
@@ -67,7 +67,7 @@ flowchart TD
 | **单精度浮点 (`VFPv3-D16`)** | — | — | 支持（32 × 32-bit `S0–S31`） |
 | **中断与特权模型** | `Thread`/`Handler` + 双栈 `MSP`/`PSP` + 硬件压栈 | 7 特权态 + 独立 `FIQ` 快中断寄存器组 | 8 特权态（含初代 `SMC` 安全监控态） |
 | **汇编器参数** | `--profile embedded` | `--profile rt` | `--profile max` |
-| **参考核定位** | `Embedded3`（3 级哈佛，峰值 1.0 IPC） | `RT4`（顺序双发射，峰值 2.0 IPC） | `Max9`（乱序双发射，峰值 2.0 IPC） |
+| **参考核定位** | `Radix-Embedded3`（3 级哈佛，峰值 1.0 IPC） | `Radix-RT4`（顺序双发射，峰值 2.0 IPC） | `Radix-Max9`（乱序双发射，峰值 2.0 IPC） |
 
 > 完整指令分组对照见 [`spec/PROFILES_MATRIX.md`](./spec/PROFILES_MATRIX.md)。
 

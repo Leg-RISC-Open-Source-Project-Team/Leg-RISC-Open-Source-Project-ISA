@@ -956,7 +956,7 @@
         "Legv7RT"
       ],
       "isa_and_microarch_scope": "Dynamic runtime switching between In-Order and Out-of-Order execution modes in one pipeline",
-      "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Keep issue discipline statically fixed per core (Max9 OoO, RT4 In-Order)",
+      "disposition_in_2026_baseline": "RED-LINE FORBIDDEN: Keep issue discipline statically fixed per core (Radix-Max9 OoO, Radix-RT4 In-Order)",
       "google_patents_url": "https://patents.google.com/patent/US11194577B2/en"
     },
     {
