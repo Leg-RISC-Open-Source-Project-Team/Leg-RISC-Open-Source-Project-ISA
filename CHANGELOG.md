@@ -4,6 +4,12 @@
 
 ---
 
+## [`Leg2026-5`] — 2026-12-17
+
+- 新增中文（[`README.md`](./README.md)）、英文（[`README.en.md`](./README.en.md)）与日文（[`README.ja.md`](./README.ja.md)）三语主页文档支持。
+
+---
+
 ## [`Leg2026-4`] — 2026-12-17
 
 - 仓库更名为 [**`Leg-RISC-Open-Source-Project-ISA`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-ISA)（专注维护净室兼容指令集规范、十年专利路线图、专利数据库与工具链），并与独立处理器 IP 核专仓 [**`Leg-RISC-Open-Source-Project-IP`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) 及工作组组织首页完成双向联动。

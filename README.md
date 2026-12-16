@@ -7,7 +7,9 @@
 ### 开源的净室 ARMv7 指令集兼容实现
 *Open-Source, Clean-Room, ARMv7-Compatible ISA & Architecture Project*
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--4-7C3AED)](./CHANGELOG.md)
+**简体中文** · [**English**](./README.en.md) · [**日本語**](./README.ja.md)
+
+[![Release](https://img.shields.io/badge/Release-Leg2026--5-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -147,6 +149,7 @@ python tools/legv7_patent_audit.py --epoch 2031
 
 | 版本 / 提交标识 | 日期 | 说明 |
 | :---: | :---: | :--- |
+| **`Leg2026-5`** | 2026-12-17 | 新增中 / 英 / 日三语文档体系（`README.md` · `README.en.md` · `README.ja.md`） |
 | **`Leg2026-4`** | 2026-12-17 | 仓库定名为 `Leg-RISC-Open-Source-Project-ISA`，与新建独立处理器 IP 核仓库 `Leg-RISC-Open-Source-Project-IP` 及组织首页联动 |
 | **`Leg2026-3`** | 2026-12-16 | 仓库正式迁入 `Leg-RISC-Open-Source-Project-Team` 组织名下，加入项目官方芯片级 LOGO |
 | **`Leg2026-2`** | 2026-12-16 | 合并为单一 `Leg RISC Open Source Project` 官方仓库；重写纯 UTF-8 图表化 README 并整理提交链 |
