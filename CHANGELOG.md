@@ -4,6 +4,13 @@
 
 ---
 
+## [`Leg2026-3`] — 2026-12-16
+
+- 仓库正式迁移至官方组织 [**`Leg-RISC-Open-Source-Project-Team`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project) 名下，同步更新全仓链接。
+- 新增 **Leg RISC Open Source Project** 官方视觉 LOGO（[`assets/leg-risc-logo.jpg`](./assets/leg-risc-logo.jpg)）并嵌入仓库主页。
+
+---
+
 ## [`Leg2026-2`] — 2026-12-16
 
 - 将顶层项目与 `Leg v7` 指令集规范合并为单一官方仓库 **`Leg RISC Open Source Project`**（定位：**开源的净室 ARMv7 指令集兼容实现**）。
