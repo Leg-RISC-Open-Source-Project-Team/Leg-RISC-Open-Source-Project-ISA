@@ -2,12 +2,12 @@
 
 <img src="./assets/leg-risc-logo.jpg" width="220" alt="Leg RISC Open Source Project Logo" />
 
-# Leg RISC Open Source Project
+# Leg RISC Open Source Project — ISA & Toolchain
 
 ### 开源的净室 ARMv7 指令集兼容实现
 *Open-Source, Clean-Room, ARMv7-Compatible ISA & Architecture Project*
 
-[![Release](https://img.shields.io/badge/Release-Leg2026--3-7C3AED)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-Leg2026--4-7C3AED)](./CHANGELOG.md)
 [![Subproject](https://img.shields.io/badge/ISA-Leg_v7-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
 [![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--16-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
 [![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
@@ -49,7 +49,7 @@ flowchart TD
 | [`spec/`](./spec) · [`isa/`](./isa) | `Leg v7` 指令编码规范、三大 Profile 矩阵、JSON Schema 指令库 | **已开源** |
 | [`docs/`](./docs) · [`patents/`](./patents) | 2026–2036 十年“架构捡垃圾”路线图、47 项核实专利过期表（MD / CSV / JSON） | **已开源** |
 | [`tools/`](./tools) · [`tests/`](./tests) | 汇编器 / 反汇编器 `legv7_asm.py`、专利门控审计器 `legv7_patent_audit.py`、单元测试 | **已开源** |
-| 参考 CPU IP 核 | `Embedded3` / `RT4` / `Max9`（SystemVerilog-2012） | **FPGA 实板与 OS 验收中** |
+| [**独立 IP 核专仓**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) | 原生净室处理器核 `Embedded3` / `RT4` / `Max9`（独立仓库维护） | **FPGA 实板与 OS 验收中** |
 
 ---
 
@@ -147,6 +147,7 @@ python tools/legv7_patent_audit.py --epoch 2031
 
 | 版本 / 提交标识 | 日期 | 说明 |
 | :---: | :---: | :--- |
+| **`Leg2026-4`** | 2026-12-17 | 仓库定名为 `Leg-RISC-Open-Source-Project-ISA`，与新建独立处理器 IP 核仓库 `Leg-RISC-Open-Source-Project-IP` 及组织首页联动 |
 | **`Leg2026-3`** | 2026-12-16 | 仓库正式迁入 `Leg-RISC-Open-Source-Project-Team` 组织名下，加入项目官方芯片级 LOGO |
 | **`Leg2026-2`** | 2026-12-16 | 合并为单一 `Leg RISC Open Source Project` 官方仓库；重写纯 UTF-8 图表化 README 并整理提交链 |
 | **`Leg2026-1`** | 2026-12-16 | `Leg v7.0` 首发基线：净室兼容 ISA 规范、2026–2036 路线图、47 项专利审计库与门控工具链 |

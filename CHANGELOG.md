@@ -4,9 +4,15 @@
 
 ---
 
+## [`Leg2026-4`] — 2026-12-17
+
+- 仓库更名为 [**`Leg-RISC-Open-Source-Project-ISA`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-ISA)（专注维护净室兼容指令集规范、十年专利路线图、专利数据库与工具链），并与独立处理器 IP 核专仓 [**`Leg-RISC-Open-Source-Project-IP`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) 及工作组组织首页完成双向联动。
+
+---
+
 ## [`Leg2026-3`] — 2026-12-16
 
-- 仓库正式迁移至官方组织 [**`Leg-RISC-Open-Source-Project-Team`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project) 名下，同步更新全仓链接。
+- 仓库正式迁移至官方组织 [**`Leg-RISC-Open-Source-Project-Team`**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-ISA) 名下，同步更新全仓链接。
 - 新增 **Leg RISC Open Source Project** 官方视觉 LOGO（[`assets/leg-risc-logo.jpg`](./assets/leg-risc-logo.jpg)）并嵌入仓库主页。
 
 ---
