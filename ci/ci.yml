@@ -1,0 +1,37 @@
+name: Leg v7 ISA & Patent-Epoch Gate CI
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["Leg*"]
+  pull_request:
+
+jobs:
+  verify-isa-and-patent-gates:
+    name: Verify ISA Encodings & Patent Database (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout legv7-isa
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full unittest suite (A32/T16/T32/VFPv3/CP15, epoch gates & JSON/CSV integrity)
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Run assembler & disassembler self-test
+        run: python -B tools/legv7_asm.py --selftest
+
+      - name: Run statutory patent expiration database audit (2026 baseline & 2036 end-state)
+        run: |
+          python -B tools/legv7_patent_audit.py --epoch 2026 --verify-db
+          python -B tools/legv7_patent_audit.py --epoch 2036

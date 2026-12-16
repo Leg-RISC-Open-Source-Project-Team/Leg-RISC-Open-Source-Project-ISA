@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legv7-isa"
+version = "2026.1.0"
+description = "Leg RISC Open Source Project — Leg v7 (Leg2026-1): Clean-Room ISA specification, 2026-2036 patent scavenging database, and zero-dependency epoch-gated assembler/disassembler/audit CLI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0 AND CC-BY-4.0" }
+authors = [
+  { name = "Leg RISC Open Source Project Contributors" }
+]
+keywords = ["risc", "isa", "legv7", "assembler", "disassembler", "patent-audit", "clean-room"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Assemblers",
+  "Topic :: System :: Hardware",
+]
+dependencies = []
+
+[project.scripts]
+legv7-asm = "tools.legv7_asm:main"
+legv7-patent-audit = "tools.legv7_patent_audit:main"
+
+[tool.setuptools]
+packages = ["tools"]
+include-package-data = true

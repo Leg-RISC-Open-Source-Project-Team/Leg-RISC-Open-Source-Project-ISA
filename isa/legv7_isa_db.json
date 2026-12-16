@@ -1,0 +1,228 @@
+{
+  "project": "Leg RISC Open Source Project",
+  "subproject": "Leg v7",
+  "release_tag": "Leg2026-1",
+  "isa_family": "Legv7",
+  "baseline_date": "2026-12-16",
+  "default_epoch": 2026,
+  "profiles": {
+    "Legv7Max": {
+      "target_core": "Max9",
+      "hardware_repo": "legv7-max9",
+      "encodings": ["A32", "T16", "T32"],
+      "privilege_modes": ["USR", "FIQ", "IRQ", "SVC", "MON", "ABT", "UND", "SYS"],
+      "memory_system": "VMSAv7_ShortDescriptor_32bit",
+      "coprocessors": ["CP15_SysCtrl", "CP10_CP11_VFPv3_D16"]
+    },
+    "Legv7RT": {
+      "target_core": "RT4",
+      "hardware_repo": "legv7-rt4",
+      "encodings": ["A32", "T16", "T32"],
+      "privilege_modes": ["USR", "FIQ", "IRQ", "SVC", "ABT", "UND", "SYS"],
+      "memory_system": "PMSAv7_8Region_MPU_and_ITCM_DTCM",
+      "coprocessors": ["CP15_MPU_TCM"]
+    },
+    "Legv7Embedded": {
+      "target_core": "Embedded3",
+      "hardware_repo": "legv7-embedded3",
+      "encodings": ["T16", "T32"],
+      "privilege_modes": ["Thread_Privileged", "Thread_Unprivileged", "Handler"],
+      "memory_system": "Flat32_Harvard_Optional_PMSAv7_BitBand",
+      "coprocessors": ["LegVIC_VTOR_SysTick"]
+    }
+  },
+  "instruction_groups": [
+    {
+      "group": "BASE_A32_ALU_MEM_BRANCH",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["A32"],
+      "profiles": ["Legv7Max", "Legv7RT"],
+      "mnemonics": [
+        "AND", "EOR", "SUB", "RSB", "ADD", "ADC", "SBC", "RSC",
+        "TST", "TEQ", "CMP", "CMN", "ORR", "MOV", "BIC", "MVN",
+        "MUL", "MLA", "UMULL", "SMULL", "CLZ",
+        "LDR", "STR", "LDRB", "STRB", "LDRH", "STRH", "LDRSB", "LDRSH",
+        "LDM", "STM", "LDMIA", "STMIA", "STMDB", "PUSH", "POP",
+        "B", "BL", "BX", "BLX", "NOP"
+      ],
+      "patent_ids": ["US5568646A"],
+      "patent_ref": "Pre-2003 classical 32-bit RISC integer/branch/block-transfer patents (Expired <= 2023)",
+      "expiration_date": "2023-01-01",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "THUMB1_T16_DENSE",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["T16"],
+      "profiles": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "mnemonics": [
+        "LSLS", "LSRS", "ASRS", "ADDS", "SUBS", "MOVS", "CMP",
+        "ANDS", "EORS", "ORRS", "BICS", "MVNS", "TST", "MULS",
+        "ADD", "MOV", "BX", "BLX",
+        "LDR", "STR", "LDRB", "STRB", "LDRH", "STRH",
+        "PUSH", "POP", "STMIA", "LDMIA", "B", "SVC", "CPSID", "CPSIE"
+      ],
+      "patent_ids": ["US5568646A"],
+      "patent_ref": "US5568646A (Multiple instruction set mapping, Jaggar)",
+      "expiration_date": "2014-09-19",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "THUMB2_T32_PREDICATION_AND_EXT",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["T16", "T32", "A32"],
+      "profiles": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "mnemonics": [
+        "IT", "ITT", "ITE", "ITTT", "ITTE", "ITET", "ITEE", "ITTTT", "ITTEE",
+        "CBZ", "CBNZ", "TBB", "TBH", "MOVW", "MOVT",
+        "BFI", "BFC", "UBFX", "SBFX", "REV", "UXTB", "SXTB", "UXTH", "SXTH",
+        "B.W", "BL", "LDR.W", "STR.W", "MLS"
+      ],
+      "patent_ids": ["US7178011B2"],
+      "patent_ref": "US7178011B2 (Predication instruction within a data processing system, Seal & Vasekin)",
+      "expiration_date": "2024-12-12",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "HW_INTEGER_DIVIDE_RT_EMBEDDED",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["T32", "A32"],
+      "profiles": ["Legv7RT", "Legv7Embedded"],
+      "mnemonics": ["SDIV", "UDIV"],
+      "patent_ids": [],
+      "patent_ref": "2004-2005 real-time & microcontroller base integer divide ISA (Expired <= 2025)",
+      "expiration_date": "2025-06-01",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "SATURATING_DSP_QALU",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max", "Legv7RT"],
+      "mnemonics": ["QADD", "QSUB", "QDADD", "QDSUB", "SSAT", "USAT"],
+      "patent_ids": [],
+      "patent_ref": "Pre-2004 saturating Q-flag arithmetic patents (Expired <= 2024)",
+      "expiration_date": "2024-01-01",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "SYNC_BARRIERS_AND_SYSTEM",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "mnemonics": [
+        "LDREX", "STREX", "CLREX", "DMB", "DSB", "ISB",
+        "MRS", "MSR", "CPS", "SRS", "RFE", "WFI", "WFE", "SEV", "MCR", "MRC"
+      ],
+      "patent_ids": ["US6904517B2", "US7213095B2"],
+      "patent_ref": "US6904517B2 (SRS/RFE, exp 2021-11-20) & US7213095B2 (Bus transaction management, exp 2025-01-28)",
+      "expiration_date": "2025-01-28",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "SEC_MONITOR_GEN1",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max"],
+      "mnemonics": ["SMC"],
+      "patent_ids": ["US7949866B2", "US8086829B2"],
+      "patent_ref": "US7949866B2 (exp 2024-02-28) & US8086829B2 (exp 2024-08-30)",
+      "expiration_date": "2024-08-30",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "VFPV3_D16_SCALAR_FP",
+      "wave": "Leg v7.0 (Leg2026-1)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max"],
+      "mnemonics": [
+        "VADD.F32", "VSUB.F32", "VMUL.F32", "VMLA.F32", "VMLS.F32", "VDIV.F32",
+        "VABS.F32", "VNEG.F32", "VCMP.F32", "VMOV", "VMRS", "VMSR", "VLDR.32", "VSTR.32"
+      ],
+      "patent_ids": ["US6282634B1", "US6360189B1", "US7490221B2"],
+      "patent_ref": "US6282634B1 & US6360189B1 (exp 2018-05-27) & US7490221B2 (pipeline sync, exp 2025-10-16)",
+      "expiration_date": "2025-10-16",
+      "unlock_epoch": 2026,
+      "status_2026": "ACTIVE_BASELINE"
+    },
+    {
+      "group": "PACKED_DSP_EMBEDDED4",
+      "wave": "Leg v7.2 (2029-2030)",
+      "encodings": ["T32"],
+      "profiles": ["Legv7Embedded"],
+      "mnemonics": ["SMLAD", "SMUAD", "SSAT16", "QASX", "QSAX", "USAD8"],
+      "patent_ids": ["US9928065B2", "US8010772B2"],
+      "patent_ref": "2009-2010 packed 16/8-bit MCU DSP extensions & US8010772B2 (exp 2030-03-21)",
+      "expiration_date": "2030-03-21",
+      "unlock_epoch": 2030,
+      "status_2026": "QUARANTINED_UNTIL_2030"
+    },
+    {
+      "group": "SIMD_NWAY_INTERLEAVE",
+      "wave": "Leg v7.2 (2029-2030)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max"],
+      "mnemonics": ["VLD2.8", "VLD3.8", "VLD4.8", "VST2.8", "VST3.8", "VST4.8"],
+      "patent_ids": ["US9557994B2"],
+      "patent_ref": "US9557994B2 (N-way interleaving and de-interleaving operations, Symes & Ford)",
+      "expiration_date": "2030-05-08",
+      "unlock_epoch": 2030,
+      "status_2026": "QUARANTINED_UNTIL_2030"
+    },
+    {
+      "group": "SIMD_PERMUTE_ARITH_FULL",
+      "wave": "Leg v7.3 (2031-2032)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max"],
+      "mnemonics": ["VTBL.8", "VTBX.8", "VTRN.8", "VUZP.8", "VZIP.8", "VQRDMLAH"],
+      "patent_ids": ["US8255446B2"],
+      "patent_ref": "US8255446B2 (Apparatus and method for performing rearrangement and arithmetic operations on data, Kershaw/Wilder/Symes)",
+      "expiration_date": "2031-06-28",
+      "unlock_epoch": 2031,
+      "status_2026": "QUARANTINED_UNTIL_2031"
+    },
+    {
+      "group": "VIRTUALIZATION_HVC_AND_LPAE",
+      "wave": "Leg v7.3 (2031-2032)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max", "Legv7RT"],
+      "mnemonics": ["HVC", "ERET"],
+      "patent_ids": ["US8418175B2", "US8296538B2"],
+      "patent_ref": "US8418175B2 (VM secure memory access control, exp 2032-01-25) & 2010-2011 virtualization/LPAE base filings",
+      "expiration_date": "2032-01-25",
+      "unlock_epoch": 2032,
+      "status_2026": "QUARANTINED_UNTIL_2032"
+    },
+    {
+      "group": "FUSED_FMA_SINGLE_PASS",
+      "wave": "Leg v7.5 (2035-2036)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "mnemonics": ["VFMA.F32", "VFMS.F32", "VFNMA.F32", "VFNMS.F32"],
+      "patent_ids": ["US9696964B2"],
+      "patent_ref": "US9696964B2 (Multiply adder single-pass FMA, Lutz & Burgess, exp 2035-08-27)",
+      "expiration_date": "2035-08-27",
+      "unlock_epoch": 2035,
+      "status_2026": "QUARANTINED_UNTIL_2035"
+    },
+    {
+      "group": "FP16_HALF_PRECISION_CONV",
+      "wave": "Leg v7.5 (2035-2036)",
+      "encodings": ["A32", "T32"],
+      "profiles": ["Legv7Max", "Legv7RT", "Legv7Embedded"],
+      "mnemonics": ["VCVTB.F16.F32", "VCVTT.F16.F32"],
+      "patent_ids": ["US9886239B2"],
+      "patent_ref": "US9886239B2 (Exponent monitoring for FP16/subnormal fast path, Larri/Smith/Lutz, exp 2036-01-12)",
+      "expiration_date": "2036-01-12",
+      "unlock_epoch": 2036,
+      "status_2026": "QUARANTINED_UNTIL_2036"
+    }
+  ]
+}
