@@ -33,11 +33,11 @@
 
 | 版本 | 年份窗口 | 解锁重点 |
 | :--- | :--- | :--- |
-| **Leg v7.0 / v6** | 2026（当前） | v6 全集、Thumb-2 + IT、VFPv3-D16、二级 MMU |
+| **`Leg v7.0` / `Leg v6`** | 2026（当前） | v6 全集、Thumb-2 + IT、VFPv3-D16、二级 MMU、透明异构 big.LITTLE（RV 风格软调度） |
 | **Leg v7.1** | 2027–2028 | 非阻塞 L1 D$、M 级中断尾链、R 级双核锁步 |
 | **Leg v7.2** | 2029–2030 | MOESI 缓存迁移、SIMD 交织访存、v7E-M DSP |
 | **Leg v7.3** | 2031–2032 | 虚拟化 HVC/ERET、A 级除法、40-bit LPAE |
-| **Leg v7.4** | 2033–2034 | 异构一致性互联、LPAE Walk-Cache |
+| **Leg v7.4** | 2033–2034 | 可选多簇硬件 ACE/CCI 互联、LPAE Walk-Cache |
 | **Leg v7.5** | 2035–2036 | 单通 VFMA、F16 转换、两级嵌套虚拟化 MMU |
 
 ---

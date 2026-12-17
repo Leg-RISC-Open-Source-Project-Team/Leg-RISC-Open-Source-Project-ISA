@@ -33,11 +33,11 @@
 
 | バージョン | 期間 | 解放される主な機能 |
 | :--- | :--- | :--- |
-| **Leg v7.0 / v6** | 2026（現行） | v6 全集、Thumb-2 + IT、VFPv3-D16、2 段 MMU |
+| **Leg v7.0 / v6** | 2026（現行） | v6 全集、Thumb-2 + IT、VFPv3-D16、2 段 MMU、透明 big.LITTLE（RV 流ソフト制御） |
 | **Leg v7.1** | 2027–2028 | 非ブロッキング L1 D$、割込み連結、R ロックステップ |
 | **Leg v7.2** | 2029–2030 | MOESI 移行、SIMD インターリーブ、v7E-M DSP |
 | **Leg v7.3** | 2031–2032 | 仮想化 HVC/ERET、A 除算、40-bit LPAE |
-| **Leg v7.4** | 2033–2034 | 異種一貫性接続、LPAE Walk-Cache |
+| **Leg v7.4** | 2033–2034 | オプション HW マルチクラスタ ACE/CCI、LPAE Walk-Cache |
 | **Leg v7.5** | 2035–2036 | 単発 VFMA、F16 変換、2 段ネスト MMU |
 
 ---

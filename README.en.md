@@ -33,11 +33,11 @@ Each feature is verified against filing date + 20 years + USPTO PTA; active pate
 
 | Release | Window | Unlocked Features |
 | :--- | :--- | :--- |
-| **Leg v7.0 / v6** | 2026 (Current) | Full v6, Thumb-2 + IT, VFPv3-D16, 2-level MMU |
+| **Leg v7.0 / v6** | 2026 (Current) | Full v6, Thumb-2 + IT, VFPv3-D16, 2-level MMU, transparent big.LITTLE (SW-scheduled) |
 | **Leg v7.1** | 2027–2028 | Non-blocking L1 D$, tail-chaining, R-lockstep |
 | **Leg v7.2** | 2029–2030 | MOESI migration, interleaved SIMD, v7E-M DSP |
 | **Leg v7.3** | 2031–2032 | HVC/ERET virt, A-profile divide, 40-bit LPAE |
-| **Leg v7.4** | 2033–2034 | Heterogeneous coherency, LPAE walk-cache |
+| **Leg v7.4** | 2033–2034 | Optional HW multi-cluster ACE/CCI, LPAE walk-cache |
 | **Leg v7.5** | 2035–2036 | Single-pass VFMA, F16 convert, 2-stage MMU |
 
 ---
