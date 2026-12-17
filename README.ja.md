@@ -1,66 +1,50 @@
 <div align="center">
 
-<img src="./assets/leg-risc-logo.jpg" width="220" alt="Leg RISC Open Source Project Logo" />
+<img src="./assets/leg-risc-logo.jpg" width="180" alt="Leg RISC Logo" />
 
-# Leg RISC Open Source Project — ISA & Toolchain
+# Leg RISC — 命令セット仕様・特許ロードマップ
 
-### オープンソース・クリーンルーム設計の `Leg v7` および後方互換 `Leg v6` 命令セットアーキテクチャ
-*`Leg v7` / `Leg v6` 命令セット仕様書・2026–2036 特許満了ロードマップ・47件特許監査 DB・エポック制御ツールチェーン*
+特許期限切れの ARMv6 / ARMv7 と互換性を持つ、ゼロから設計したオープンソース ISA 仕様と依存なしツール群です。  
+特許コンプライアンス機構（`--epoch`）で期限満了ごとに拡張を解放し、7 種のオープンソース CPU コアと連携します。
 
-[**简体中文**](./README.md) · [**English**](./README.en.md) · **日本語**
-
-[![Release](https://img.shields.io/badge/Release-Leg2026--9-7C3AED)](./CHANGELOG.md)
-[![Leg v7 ISA](https://img.shields.io/badge/ISA-Leg_v7_(Embedded_%7C_Realtime_%7C_Max)-16A34A)](./spec/LEGV7_ISA_SPEC_2026.md)
-[![Leg v6 ISA](https://img.shields.io/badge/ISA-Leg_v6_(v6Embedded_%7C_v6SMP)-0D9488)](./spec/LEGV6_ISA_SPEC_2026.ja.md)
-[![Patent Baseline](https://img.shields.io/badge/Patent_Epoch-2026--12--17-D97706)](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
-[![Python](https://img.shields.io/badge/Toolchain-Python_3.9+_Zero--Dep-2563EB)](./tools)
-[![License](https://img.shields.io/badge/License-Apache--2.0_%2F_CC--BY--4.0-0284C7)](./LICENSE)
-
-[**ワーキンググループ首頁**](https://github.com/Leg-RISC-Open-Source-Project-Team) · [**プロセッサ IP コア倉庫**](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP/blob/main/README.ja.md) · [**`Leg v7` 仕様書**](./spec/LEGV7_ISA_SPEC_2026.md) · [**`Leg v6` 仕様書 (日本語)**](./spec/LEGV6_ISA_SPEC_2026.ja.md) · [**10年ロードマップ**](./docs/ROADMAP_2026_2036.md) · [**特許満了表 (47件)**](./docs/CORE_PATENT_EXPIRATION_TABLE.md)
+[简体中文](./README.md) · [English](./README.en.md) · **日本語** · [組織ホーム](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP コアリポジトリ](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP)
 
 </div>
 
----
-
-## プロジェクト概要
-
-ARMv6 および ARMv7 世代の基本命令セットとマイクロアーキテクチャ特許の多くが法定保護期間満了を迎えています。本リポジトリは、標準 `arm-none-eabi-gcc` とバイナリ互換性を持つ **`Leg v7`** と、その後方互換スーパーセット基盤上に設計された **`Leg v6`** の2世代クリーンルーム命令セット仕様および監査ツールチェーンを提供します。
+> 免責事項：本プロジェクトは Arm Limited とは無関係の独立プロジェクトです。詳細は [`PATENT_AND_TRADEMARK_POLICY.md`](./PATENT_AND_TRADEMARK_POLICY.md) を参照してください。
 
 ---
 
-## 1. `Leg v7` プロファイル一覧
+## ISA プロファイル一覧
 
-| 項目 | `Legv7Embedded` | `Legv7Realtime` | `Legv7Max` |
-| :--- | :---: | :---: | :---: |
-| **互換ターゲット** | ARMv7-M (`-mcpu=cortex-m3`) | ARMv7-R (`-mcpu=cortex-r4`) | ARMv7-A (`-mcpu=cortex-a7` / `cortex-a9`) |
-| **命令エンコーディング** | `T16` + `T32` のみ | `A32` + `T16` + `T32` | `A32` + `T16` + `T32` |
-| **CLI オプション** | `--profile embedded` | `--profile realtime` | `--profile max` |
-| **リファレンス IP コア** | **`Radix-Embedded3`**（1〜4コア） | **`Radix-RT4`**（インオーダ2命令発行） | **`Radix-Max0Performance`**（A7相当・制限付き2デコード＋部分2発行）<br/>**`Radix-Max9`**（A9相当・アウトオブオーダ2発行） |
-
----
-
-## 2. `Leg v6` 後方互換プロファイル一覧（`Leg v7` スーパーセット基盤設計）
-
-詳細仕様書：[**`spec/LEGV6_ISA_SPEC_2026.ja.md`**](./spec/LEGV6_ISA_SPEC_2026.ja.md) · 機械可読 DB：[`isa/legv6_isa_db.json`](./isa/legv6_isa_db.json)
-
-| 項目 | `Legv6Embedded` (M0) | `Legv6Embedded` (M0+) | `Legv6SMP` (`MPCore` 相当) |
-| :--- | :---: | :---: | :---: |
-| **互換ターゲット** | ARMv6-M (`-mcpu=cortex-m0`) | ARMv6-M (`-mcpu=cortex-m0plus`) | ARMv6K SMP (`-mcpu=mpcore -mfpu=vfp`) |
-| **命令範囲** | 50個の `T16` + 6個の `T32` (`BL`/`MRS`/`MSR`/`DSB`/`DMB`/`ISB`) | 50個の `T16` + 6個の `T32` + 再配置可能 `VTOR` | `A32` + `T16` + メディア命令 (`UXT*`/`SXT*`/`REV*`) + `LDREX`/`STREX` + `VFP` |
-| **主要機能** | 3段パイプライン + 2-bit `0xC0` 32-IRQ `LegVIC` | **2段ゼロバブル** + `SCB->VTOR` + **1サイクル `IOPORT` (`0xD000_0000`)** + **8領域 `PMSAv6` MPU** + デュアルコア `LegFabric-MC` | **`PERIPHBASE` (`0x1F00_0000`)**：`LegSCU` L1 D$ ライトスヌープ + `LegDIC` `SGI`/`PPI #29` + 2段 MMU + VFP |
-| **CLI オプション** | `--profile v6embedded` (`v6m`) | `--profile v6embedded` (`v6m`) | `--profile max0` (`v6smp` / `mpcore`) |
-| **リファレンス IP コア** | **`Radix-Embedded0`** (`0x4C06C200`) | **`Radix-Embedded0Plus`** (`0x4C06C601`) | **`Radix-Max0`** (`0x4C0FB024`、1〜4コア SMP) |
+| プロファイル | 互換ターゲット | 主な機能 | 対応オープンソースコア |
+| :--- | :--- | :--- | :--- |
+| **Legv6Embedded** | ARMv6-M (M0/M0+) | 56 命令 + VTOR + MPU | Radix-Embedded0 / 0Plus |
+| **Legv6SMP** | ARMv6K (MPCore) | A32/T16 + SCU 一貫性 + VFP | Radix-Max0 |
+| **Legv7Embedded** | ARMv7-M (M3) | Thumb-2 + IT ブロック + 除算 | Radix-Embedded3 |
+| **Legv7Realtime** | ARMv7-R (R4) | A32/T32 + 8 領域 MPU + FIQ | Radix-RT4 |
+| **Legv7Max** | ARMv7-A (A7/A9) | A32/T32 + 2 段 MMU + VFPv3 | Radix-Max0Performance / Max9 |
 
 ---
 
-## 3. クイックスタート
+## 特許コンプライアンス（2026–2036 ロードマップ）
 
-```bash
-python -m unittest discover -s tests -v
-python tools/legv7_asm.py --profile v6embedded --epoch 2026 m0_demo.s -o m0_demo.hex
-python tools/legv7_asm.py --profile max0       --epoch 2026 max0_smp.s -o max0_smp.hex
-python tools/legv7_asm.py --profile max        --epoch 2026 max0perf_a7.s -o max0perf_a7.hex
-python tools/legv7_patent_audit.py --epoch 2026 --verify-db
-```
+出願日 + 20 年 + USPTO PTA を検証し、未満了機能は `--epoch` でハードブロックします：
 
-バージョン履歴（`Leg2026-1` 〜 `Leg2026-9`）は [`CHANGELOG.md`](./CHANGELOG.md) を参照してください。ライセンス：ツール・JSON スキーマ **Apache-2.0**、仕様書・監査表 **CC-BY-4.0**。
+| バージョン | 期間 | 解放される主な機能 |
+| :--- | :--- | :--- |
+| **Leg v7.0 / v6** | 2026（現行） | v6 全集、Thumb-2 + IT、VFPv3-D16、2 段 MMU |
+| **Leg v7.1** | 2027–2028 | 非ブロッキング L1 D$、割込み連結、R ロックステップ |
+| **Leg v7.2** | 2029–2030 | MOESI 移行、SIMD インターリーブ、v7E-M DSP |
+| **Leg v7.3** | 2031–2032 | 仮想化 HVC/ERET、A 除算、40-bit LPAE |
+| **Leg v7.4** | 2033–2034 | 異種一貫性接続、LPAE Walk-Cache |
+| **Leg v7.5** | 2035–2036 | 単発 VFMA、F16 変換、2 段ネスト MMU |
+
+---
+
+## 歩き方
+
+- **ISA 仕様書**：[`spec/LEGV7_ISA_SPEC_2026.md`](./spec/LEGV7_ISA_SPEC_2026.md) と [`spec/LEGV6_ISA_SPEC_2026.ja.md`](./spec/LEGV6_ISA_SPEC_2026.ja.md)。
+- **47 件の特許満了表**：[`docs/CORE_PATENT_EXPIRATION_TABLE.md`](./docs/CORE_PATENT_EXPIRATION_TABLE.md) と [`docs/ROADMAP_2026_2036.md`](./docs/ROADMAP_2026_2036.md)。
+- **ゼロ依存 CLI**：`python tools/legv7_asm.py --help` / `python tools/legv7_patent_audit.py`。
+- **ハードウェア RTL**：[Leg-RISC-Open-Source-Project-IP](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) へ。
