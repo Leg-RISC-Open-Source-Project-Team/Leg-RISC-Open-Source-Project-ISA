@@ -5,9 +5,9 @@
 # Leg RISC — 命令セット仕様・特許ロードマップ
 
 特許期限切れの ARMv6 / ARMv7 と互換性を持つ、ゼロから設計したオープンソース ISA 仕様と依存なしツール群です。  
-特許コンプライアンス機構（`--epoch`）で期限満了ごとに拡張を解放し、7 種のオープンソース CPU コアと連携します。
+特許コンプライアンス機構（`--epoch`）で期限満了ごとに拡張を解放し、10 種のオープンソース CPU コアおよび独立 SoC プラットフォームと連携します。
 
-[简体中文](./README.md) · [English](./README.en.md) · **日本語** · [組織ホーム](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP コアリポジトリ](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP)
+[简体中文](./README.md) · [English](./README.en.md) · **日本語** · [組織ホーム](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP コアリポジトリ](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) · [SoC リポジトリ](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-SoC)
 
 </div>
 
@@ -20,10 +20,10 @@
 | プロファイル | 互換ターゲット | 主な機能 | 対応オープンソースコア |
 | :--- | :--- | :--- | :--- |
 | **Legv6Embedded** | ARMv6-M (M0/M0+) | 56 命令 + VTOR + MPU | Radix-Embedded0 / 0Plus |
-| **Legv6SMP** | ARMv6K (MPCore) | A32/T16 + SCU 一貫性 + VFP | Radix-Max0 |
+| **Legv6Max** | ARMv6K (MPCore) | A32/T16 + SCU 一貫性 + VFP | Radix-Max0 |
 | **Legv7Embedded** | ARMv7-M (M3) | Thumb-2 + IT ブロック + 除算 | Radix-Embedded3 |
 | **Legv7Realtime** | ARMv7-R (R4) | A32/T32 + 8 領域 MPU + FIQ | Radix-RT4 |
-| **Legv7Max** | ARMv7-A (A7/A9) | A32/T32 + 2 段 MMU + VFPv3 | Radix-Max0Performance / Max9 |
+| **Legv7Max** | ARMv7-A | A32/T32 + 2 段 MMU + VFPv3 | Max0Plus / Max0P / Max9 / Max9P / Max9Ultra |
 
 ---
 

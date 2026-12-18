@@ -5,9 +5,9 @@
 # Leg RISC — ISA Specifications & Patent Roadmap
 
 Open-source ISA specifications and zero-dependency assembler tools built from scratch, compatible with patent-expired ARMv6 / ARMv7.  
-Patent-epoch gating unlocks features as patents expire, backed by 7 open-source SystemVerilog processor cores.
+Patent-epoch gating unlocks features as patents expire, backed by 10 open-source SystemVerilog processor cores and standalone SoC platforms.
 
-[简体中文](./README.md) · **English** · [日本語](./README.ja.md) · [Org Home](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP Cores Repo](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP)
+[简体中文](./README.md) · **English** · [日本語](./README.ja.md) · [Org Home](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP Cores Repo](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) · [SoC Repo](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-SoC)
 
 </div>
 
@@ -20,10 +20,10 @@ Patent-epoch gating unlocks features as patents expire, backed by 7 open-source 
 | Profile | Target | Key Features | Reference Cores |
 | :--- | :--- | :--- | :--- |
 | **Legv6Embedded** | ARMv6-M (M0/M0+) | 56 instructions + VTOR + MPU | Radix-Embedded0 / 0Plus |
-| **Legv6SMP** | ARMv6K (MPCore) | A32/T16 + SCU coherency + VFP | Radix-Max0 |
+| **Legv6Max** | ARMv6K (MPCore) | A32/T16 + SCU coherency + VFP | Radix-Max0 |
 | **Legv7Embedded** | ARMv7-M (M3) | Thumb-2 + IT blocks + HW divide | Radix-Embedded3 |
 | **Legv7Realtime** | ARMv7-R (R4) | A32/T32 + 8-region MPU + FIQ | Radix-RT4 |
-| **Legv7Max** | ARMv7-A (A7/A9) | A32/T32 + 2-level MMU + VFPv3 | Radix-Max0Performance / Max9 |
+| **Legv7Max** | ARMv7-A | A32/T32 + 2-level MMU + VFPv3 | Max0Plus / Max0P / Max9 / Max9P / Max9Ultra |
 
 ---
 

@@ -5,9 +5,9 @@
 # Leg RISC — 指令集规范与专利路线图
 
 一套从零编写的开源指令集规范与零依赖汇编工具，兼容已过专利期的 ARMv6 / ARMv7。  
-通过专利合规机制按年解锁扩展，已配套 7 款开源 SystemVerilog 处理器核。
+通过专利合规机制按年解锁扩展，已配套 10 款开源 SystemVerilog 处理器核与独立 SoC 验证平台。
 
-**简体中文** · [English](./README.en.md) · [日本語](./README.ja.md) · [工作组首页](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP 核仓库](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP)
+**简体中文** · [English](./README.en.md) · [日本語](./README.ja.md) · [工作组首页](https://github.com/Leg-RISC-Open-Source-Project-Team) · [IP 核仓库](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-IP) · [SoC 仓库](https://github.com/Leg-RISC-Open-Source-Project-Team/Leg-RISC-Open-Source-Project-SoC)
 
 </div>
 
@@ -20,10 +20,10 @@
 | Profile | 兼容目标 | 核心特性 | 对应开源核 |
 | :--- | :--- | :--- | :--- |
 | **Legv6Embedded** | ARMv6-M (M0/M0+) | 56 条指令 + VTOR + MPU | Radix-Embedded0 / 0Plus |
-| **Legv6SMP** | ARMv6K (MPCore) | A32/T16 + SCU 一致性 + VFP | Radix-Max0 |
+| **Legv6Max** | ARMv6K (MPCore) | A32/T16 + SCU 一致性 + VFP | Radix-Max0 |
 | **Legv7Embedded** | ARMv7-M (M3) | Thumb-2 + IT 块 + 硬件除法 | Radix-Embedded3 |
 | **Legv7Realtime** | ARMv7-R (R4) | A32/T32 + 8 区 MPU + FIQ | Radix-RT4 |
-| **Legv7Max** | ARMv7-A (A7/A9) | A32/T32 + 二级 MMU + VFPv3 | Radix-Max0Performance / Max9 |
+| **Legv7Max** | ARMv7-A | A32/T32 + 二级 MMU + VFPv3 | Max0Plus / Max0P / Max9 / Max9P / Max9Ultra |
 
 ---
 
